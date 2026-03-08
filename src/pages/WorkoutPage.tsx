@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles, Star, Award, Droplets, Flame, Trophy } from "lucide-react";
 import { generateWorkout, completeWorkout, getDailyQuote, generateCoachMessage, getNextMilestone, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
+import { getProfile } from "@/lib/profile";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 
