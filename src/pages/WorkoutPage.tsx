@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles, Star, Award, Droplets, Flame, Trophy } from "lucide-react";
 import { generateWorkout, completeWorkout, getDailyQuote, generateCoachMessage, getNextMilestone, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
+import { getProfile } from "@/lib/profile";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 
@@ -40,11 +41,12 @@ const confettiColors = ["hsl(268,60%,50%)", "hsl(12,80%,65%)", "hsl(160,45%,50%)
 
 const WorkoutPage = () => {
   const [searchParams] = useSearchParams();
-  const [step, setStep] = useState(0);
-  const [goal, setGoal] = useState<Goal | null>(null);
+  const profile = getProfile();
+  const [step, setStep] = useState(profile ? 1 : 0);
+  const [goal, setGoal] = useState<Goal | null>(profile?.goal || null);
   const [mood, setMood] = useState<Mood | null>(null);
   const [time, setTime] = useState<number | null>(null);
-  const [age, setAge] = useState("");
+  const [age, setAge] = useState(profile ? String(profile.age) : "");
   const [workout, setWorkout] = useState<WorkoutPlan | null>(null);
   const [coachMessage, setCoachMessage] = useState("");
   const [completed, setCompleted] = useState(false);
@@ -99,11 +101,11 @@ const WorkoutPage = () => {
   };
 
   const handleReset = () => {
-    setStep(0);
-    setGoal(null);
+    setStep(profile ? 1 : 0);
+    setGoal(profile?.goal || null);
     setMood(null);
     setTime(null);
-    setAge("");
+    setAge(profile ? String(profile.age) : "");
     setWorkout(null);
     setCoachMessage("");
     setCompleted(false);

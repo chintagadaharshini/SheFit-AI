@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight, TrendingUp, Zap, Clock, Play, Target, Quote, Brain, ChevronRight, Star } from "lucide-react";
 import { getDailyQuote, getProgress, generateWorkout, generateCoachMessage, type Goal, type Mood } from "@/lib/workout-engine";
+import { getProfile } from "@/lib/profile";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
 
 const container = {
@@ -28,6 +29,8 @@ const bannerQuotes = [
 const HomePage = () => {
   const quote = getDailyQuote();
   const progress = getProgress();
+  const profile = getProfile();
+  const firstName = profile?.name?.split(" ")[0] || "Queen";
   const [bannerIndex, setBannerIndex] = useState(0);
 
   // Daily AI recommendation — deterministic per day
@@ -91,7 +94,7 @@ const HomePage = () => {
               <span className="text-xs font-semibold text-primary-foreground">Your Smart Coach</span>
             </motion.div>
             <h1 className="text-3xl md:text-4xl font-extrabold font-display text-primary-foreground mb-2 leading-tight">
-              SheFit AI
+              Hey {firstName}! ✨
             </h1>
             <p className="text-base text-primary-foreground/80 mb-6 max-w-sm font-medium">
               Your Smart Home Fitness Coach — personalized workouts, zero equipment needed.
