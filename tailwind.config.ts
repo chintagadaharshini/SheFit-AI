@@ -23,7 +23,7 @@ export default {
   				'sans-serif'
   			],
   			sans: [
-  				'Poppins',
+  				'Montserrat',
   				'ui-sans-serif',
   				'system-ui',
   				'-apple-system',
@@ -36,7 +36,7 @@ export default {
   				'sans-serif'
   			],
   			serif: [
-  				'Merriweather',
+  				'Cormorant Garamond',
   				'ui-serif',
   				'Georgia',
   				'Cambria',
@@ -45,7 +45,7 @@ export default {
   				'serif'
   			],
   			mono: [
-  				'JetBrains Mono',
+  				'IBM Plex Mono',
   				'ui-monospace',
   				'SFMono-Regular',
   				'Menlo',
@@ -171,7 +171,7 @@ export default {
   					opacity: '0.7'
   				}
   			},
-  			'shimmer': {
+  			shimmer: {
   				'0%': {
   					backgroundPosition: '-200% 0'
   				},
@@ -179,7 +179,7 @@ export default {
   					backgroundPosition: '200% 0'
   				}
   			},
-  			'confetti': {
+  			confetti: {
   				'0%': {
   					transform: 'translateY(0) rotate(0deg)',
   					opacity: '1'
@@ -196,8 +196,8 @@ export default {
   			'fade-in': 'fade-in 0.5s ease-out',
   			'slide-in': 'slide-in 0.4s ease-out',
   			'pulse-soft': 'pulse-soft 2s ease-in-out infinite',
-  			'shimmer': 'shimmer 2s linear infinite',
-  			'confetti': 'confetti 1s ease-out forwards'
+  			shimmer: 'shimmer 2s linear infinite',
+  			confetti: 'confetti 1s ease-out forwards'
   		},
   		boxShadow: {
   			'2xs': 'var(--shadow-2xs)',
