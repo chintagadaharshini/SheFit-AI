@@ -68,6 +68,33 @@ const HomePage = () => {
         </div>
       </motion.div>
 
+      {/* Quick 10-Minute Emergency Workout */}
+      <motion.div variants={item}>
+        <Link to="/workout?emergency=10">
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-peach to-primary/80 p-5 shadow-soft cursor-pointer"
+          >
+            <div className="absolute top-0 right-0 w-24 h-24 bg-primary-foreground/10 rounded-full -translate-y-8 translate-x-8" />
+            <div className="absolute bottom-0 left-0 w-16 h-16 bg-primary-foreground/10 rounded-full translate-y-6 -translate-x-6" />
+            <div className="relative z-10 flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-primary-foreground/20 flex items-center justify-center flex-shrink-0">
+                <Zap className="w-6 h-6 text-primary-foreground" />
+              </div>
+              <div className="flex-1">
+                <p className="font-bold text-primary-foreground text-base">Quick 10-Min Workout</p>
+                <div className="flex items-center gap-1.5 mt-0.5">
+                  <Clock className="w-3 h-3 text-primary-foreground/70" />
+                  <p className="text-sm text-primary-foreground/80">Too busy? Stay active in just 10 minutes!</p>
+                </div>
+              </div>
+              <ArrowRight className="w-5 h-5 text-primary-foreground/80 flex-shrink-0" />
+            </div>
+          </motion.div>
+        </Link>
+      </motion.div>
+
       {/* My Progress Section */}
       <motion.div variants={item} className="space-y-4">
         <div className="flex items-center justify-between">
