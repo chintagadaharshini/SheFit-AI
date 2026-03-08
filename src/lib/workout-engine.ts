@@ -142,6 +142,72 @@ export function generateCoachMessage(goal: Goal, mood: Mood, time: number): stri
   return `${moodMessages[mood]}. With your ${time}-minute ${goalLabel[goal]} session, this workout focuses on ${goalMessages[goal]}. You've got this! 💪`;
 }
 
+export interface WeeklyDayPlan {
+  day: string;
+  focus: string;
+  duration: number;
+  emoji: string;
+  isRest: boolean;
+}
+
+export interface WeeklyPlan {
+  days: WeeklyDayPlan[];
+  coachExplanation: string;
+}
+
+export function generateWeeklyPlan(goal: Goal, mood: Mood, time: number): WeeklyPlan {
+  const plans: Record<Goal, WeeklyDayPlan[]> = {
+    "lose-weight": [
+      { day: "Mon", focus: "Cardio & Core Burn", duration: time, emoji: "🔥", isRest: false },
+      { day: "Tue", focus: "Strength & Toning", duration: time, emoji: "💪", isRest: false },
+      { day: "Wed", focus: "Active Recovery Yoga", duration: 10, emoji: "🧘", isRest: false },
+      { day: "Thu", focus: "HIIT Fat Blast", duration: time, emoji: "⚡", isRest: false },
+      { day: "Fri", focus: "Full Body Circuit", duration: time, emoji: "🏋️‍♀️", isRest: false },
+      { day: "Sat", focus: "Light Walk & Stretch", duration: 15, emoji: "🚶‍♀️", isRest: false },
+      { day: "Sun", focus: "Rest & Recover", duration: 0, emoji: "😴", isRest: true },
+    ],
+    "stay-fit": [
+      { day: "Mon", focus: "Cardio Mix", duration: time, emoji: "🏃‍♀️", isRest: false },
+      { day: "Tue", focus: "Upper Body Strength", duration: time, emoji: "💪", isRest: false },
+      { day: "Wed", focus: "Flexibility & Balance", duration: 15, emoji: "🧘‍♀️", isRest: false },
+      { day: "Thu", focus: "Lower Body Power", duration: time, emoji: "🦵", isRest: false },
+      { day: "Fri", focus: "Core & Stability", duration: time, emoji: "🎯", isRest: false },
+      { day: "Sat", focus: "Fun Dance Workout", duration: 15, emoji: "💃", isRest: false },
+      { day: "Sun", focus: "Rest & Recover", duration: 0, emoji: "😴", isRest: true },
+    ],
+    "build-strength": [
+      { day: "Mon", focus: "Upper Body Push", duration: time, emoji: "💪", isRest: false },
+      { day: "Tue", focus: "Lower Body Squats & Lunges", duration: time, emoji: "🦵", isRest: false },
+      { day: "Wed", focus: "Active Recovery & Mobility", duration: 10, emoji: "🔄", isRest: false },
+      { day: "Thu", focus: "Upper Body Pull & Core", duration: time, emoji: "🏋️‍♀️", isRest: false },
+      { day: "Fri", focus: "Full Body Strength", duration: time, emoji: "⚡", isRest: false },
+      { day: "Sat", focus: "Core & Flexibility", duration: 15, emoji: "🧘", isRest: false },
+      { day: "Sun", focus: "Rest & Recover", duration: 0, emoji: "😴", isRest: true },
+    ],
+    "improve-flexibility": [
+      { day: "Mon", focus: "Full Body Stretch", duration: time, emoji: "🙆‍♀️", isRest: false },
+      { day: "Tue", focus: "Yoga Flow", duration: time, emoji: "🧘", isRest: false },
+      { day: "Wed", focus: "Hip & Back Mobility", duration: time, emoji: "🦋", isRest: false },
+      { day: "Thu", focus: "Light Strength & Balance", duration: 15, emoji: "🎯", isRest: false },
+      { day: "Fri", focus: "Deep Stretch Session", duration: time, emoji: "🌸", isRest: false },
+      { day: "Sat", focus: "Gentle Walk & Cool Down", duration: 15, emoji: "🚶‍♀️", isRest: false },
+      { day: "Sun", focus: "Rest & Recover", duration: 0, emoji: "😴", isRest: true },
+    ],
+  };
+
+  const explanations: Record<Goal, string> = {
+    "lose-weight": `This plan alternates between high-calorie burn days and recovery to keep your metabolism active while preventing burnout. The mid-week yoga helps reduce cortisol, which supports fat loss. Consistency over 7 days builds the habit loop your body needs!`,
+    "stay-fit": `A balanced weekly mix keeps all muscle groups engaged and avoids plateaus. We've included flexibility and fun sessions to keep you motivated. One rest day ensures full recovery so you can show up strong every week!`,
+    "build-strength": `Progressive overload across the week targets different muscle groups for safe, steady gains. Recovery days between intense sessions allow muscle repair. This structure builds functional strength without risking injury!`,
+    "improve-flexibility": `Daily mobility work gradually increases range of motion safely. We've mixed in light strength to support joint stability alongside flexibility gains. The variety keeps your body adapting and prevents stiffness!`,
+  };
+
+  return {
+    days: plans[goal],
+    coachExplanation: explanations[goal],
+  };
+}
+
 const motivationalQuotes = [
   "She believed she could, so she did. 💪",
   "Strong is the new beautiful. ✨",
