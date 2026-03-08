@@ -47,9 +47,9 @@ const App = () => (
                           <span className="text-lg font-extrabold font-display text-secondary ml-0.5">AI</span>
                         </div>
                       </div>
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm">
+                      <Link to="/profile" className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-transform">
                         <span className="text-xs font-bold text-primary-foreground">👤</span>
-                      </div>
+                      </Link>
                     </div>
                   </header>
                   <main className="max-w-lg mx-auto px-5 py-6">
