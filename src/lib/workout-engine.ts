@@ -170,17 +170,50 @@ export function getDailyQuote(): string {
 export interface ProgressData {
   workoutsCompleted: number;
   currentStreak: number;
+  longestStreak: number;
   totalCalories: number;
+  lastWorkoutDate: string | null;
   weeklyData: { day: string; workouts: number; calories: number }[];
+}
+
+const STREAK_MILESTONES = [3, 7, 14, 21, 30, 50, 100];
+
+export function getStreakMilestone(streak: number): number | null {
+  return STREAK_MILESTONES.find((m) => m === streak) ?? null;
+}
+
+export function getNextMilestone(streak: number): number {
+  return STREAK_MILESTONES.find((m) => m > streak) ?? STREAK_MILESTONES[STREAK_MILESTONES.length - 1];
+}
+
+function getDateString(date: Date = new Date()): string {
+  return date.toISOString().split("T")[0];
 }
 
 export function getProgress(): ProgressData {
   const stored = localStorage.getItem("shefit-progress");
-  if (stored) return JSON.parse(stored);
+  if (stored) {
+    const data = JSON.parse(stored);
+    // Migrate old data
+    if (data.longestStreak === undefined) data.longestStreak = data.currentStreak || 0;
+    if (data.lastWorkoutDate === undefined) data.lastWorkoutDate = null;
+    // Check if streak is broken (missed a day)
+    if (data.lastWorkoutDate) {
+      const last = new Date(data.lastWorkoutDate);
+      const today = new Date(getDateString());
+      const diffDays = Math.floor((today.getTime() - last.getTime()) / 86400000);
+      if (diffDays > 1) {
+        data.currentStreak = 0;
+      }
+    }
+    return data;
+  }
   return {
     workoutsCompleted: 0,
     currentStreak: 0,
+    longestStreak: 0,
     totalCalories: 0,
+    lastWorkoutDate: null,
     weeklyData: [
       { day: "Mon", workouts: 0, calories: 0 },
       { day: "Tue", workouts: 0, calories: 0 },
@@ -193,11 +226,23 @@ export function getProgress(): ProgressData {
   };
 }
 
-export function completeWorkout(calories: number): ProgressData {
+export function completeWorkout(calories: number): { progress: ProgressData; newMilestone: number | null } {
   const progress = getProgress();
+  const today = getDateString();
+  const alreadyWorkedOutToday = progress.lastWorkoutDate === today;
+
   progress.workoutsCompleted += 1;
-  progress.currentStreak += 1;
   progress.totalCalories += calories;
+
+  if (!alreadyWorkedOutToday) {
+    progress.currentStreak += 1;
+    progress.lastWorkoutDate = today;
+  }
+
+  if (progress.currentStreak > progress.longestStreak) {
+    progress.longestStreak = progress.currentStreak;
+  }
+
   const dayIndex = new Date().getDay();
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const todayLabel = days[dayIndex];
@@ -206,6 +251,9 @@ export function completeWorkout(calories: number): ProgressData {
     dayData.workouts += 1;
     dayData.calories += calories;
   }
+
   localStorage.setItem("shefit-progress", JSON.stringify(progress));
-  return progress;
+
+  const milestone = !alreadyWorkedOutToday ? getStreakMilestone(progress.currentStreak) : null;
+  return { progress, newMilestone: milestone };
 }

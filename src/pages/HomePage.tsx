@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight, TrendingUp, Zap, Clock, Play, Target, Quote, Brain, ChevronRight } from "lucide-react";
+import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight, TrendingUp, Zap, Clock, Play, Target, Quote, Brain, ChevronRight, Star } from "lucide-react";
 import { getDailyQuote, getProgress, generateWorkout, generateCoachMessage, type Goal, type Mood } from "@/lib/workout-engine";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
 
@@ -62,8 +62,8 @@ const HomePage = () => {
 
   const stats = [
     { label: "Workouts", value: progress.workoutsCompleted, icon: Trophy, gradient: "from-primary to-primary/70" },
-    { label: "Streak", value: `${progress.currentStreak}d`, icon: Flame, gradient: "from-secondary to-secondary/70" },
-    { label: "Calories", value: progress.totalCalories, icon: Zap, gradient: "from-primary/80 to-secondary/80" },
+    { label: "Streak", value: `${progress.currentStreak}🔥`, icon: Flame, gradient: "from-secondary to-secondary/70" },
+    { label: "Best Streak", value: `${progress.longestStreak}d`, icon: Star, gradient: "from-primary/80 to-secondary/80" },
   ];
 
   const quickLinks = [

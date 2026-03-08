@@ -17,8 +17,9 @@ const ProgressPage = () => {
 
   const statCards = [
     { label: "Total Workouts", value: progress.workoutsCompleted, icon: Trophy, gradient: "from-primary to-primary/70" },
-    { label: "Current Streak", value: `${progress.currentStreak}d`, icon: Flame, gradient: "from-secondary to-secondary/70" },
-    { label: "Calories Burned", value: progress.totalCalories, icon: Zap, gradient: "from-primary/80 to-secondary/80" },
+    { label: "Current Streak", value: `${progress.currentStreak}🔥`, icon: Flame, gradient: "from-secondary to-secondary/70" },
+    { label: "Longest Streak", value: `${progress.longestStreak}d`, icon: Calendar, gradient: "from-primary/80 to-secondary/80" },
+    { label: "Calories Burned", value: progress.totalCalories, icon: Zap, gradient: "from-secondary/80 to-primary/80" },
   ];
 
   return (
@@ -34,7 +35,7 @@ const ProgressPage = () => {
       </motion.div>
 
       {/* Stat Cards */}
-      <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <motion.div variants={item} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {statCards.map((stat) => (
           <motion.div
             key={stat.label}

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles, Star, Award, Droplets } from "lucide-react";
-import { generateWorkout, completeWorkout, getDailyQuote, generateCoachMessage, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
+import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles, Star, Award, Droplets, Flame, Trophy } from "lucide-react";
+import { generateWorkout, completeWorkout, getDailyQuote, generateCoachMessage, getNextMilestone, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 
@@ -49,6 +49,10 @@ const WorkoutPage = () => {
   const [coachMessage, setCoachMessage] = useState("");
   const [completed, setCompleted] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
+  const [streakMilestone, setStreakMilestone] = useState<number | null>(null);
+  const [currentStreak, setCurrentStreak] = useState(0);
+  const [longestStreak, setLongestStreak] = useState(0);
+  const [nextMilestone, setNextMilestone] = useState(3);
   const [checkedExercises, setCheckedExercises] = useState<Set<number>>(new Set());
 
   useEffect(() => {
@@ -83,9 +87,13 @@ const WorkoutPage = () => {
 
   const handleComplete = () => {
     if (workout) {
-      completeWorkout(workout.calorieEstimate);
+      const { progress, newMilestone } = completeWorkout(workout.calorieEstimate);
       setCompleted(true);
       setCompletedCount(workout.exercises.length);
+      setCurrentStreak(progress.currentStreak);
+      setLongestStreak(progress.longestStreak);
+      setNextMilestone(getNextMilestone(progress.currentStreak));
+      setStreakMilestone(newMilestone);
       toast.success("Workout completed! Great job! 🎉");
     }
   };
@@ -100,6 +108,9 @@ const WorkoutPage = () => {
     setCoachMessage("");
     setCompleted(false);
     setCompletedCount(0);
+    setStreakMilestone(null);
+    setCurrentStreak(0);
+    setLongestStreak(0);
     setCheckedExercises(new Set());
   };
 
@@ -501,6 +512,77 @@ const WorkoutPage = () => {
                   ))}
                 </motion.div>
                 <p className="text-xs text-muted-foreground mt-3 italic">"{getDailyQuote()}"</p>
+
+                {/* Streak Display */}
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.9, type: "spring", stiffness: 200, damping: 20 }}
+                  className="mt-5 bg-gradient-to-r from-secondary/10 to-primary/10 rounded-2xl p-4 border border-secondary/20"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary to-secondary/70 flex items-center justify-center shadow-sm">
+                        <Flame className="w-5 h-5 text-primary-foreground" />
+                      </div>
+                      <div className="text-left">
+                        <p className="text-sm font-bold">{currentStreak} day streak 🔥</p>
+                        <p className="text-xs text-muted-foreground">Best: {longestStreak}d · Next milestone: {nextMilestone}d</p>
+                      </div>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Trophy className="w-5 h-5 text-primary" />
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Streak Milestone Celebration */}
+                {streakMilestone && (
+                  <motion.div
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 1.0, type: "spring", stiffness: 300, damping: 15 }}
+                    className="mt-4 relative overflow-hidden bg-gradient-to-r from-secondary to-primary rounded-2xl p-5 text-center shadow-elevated"
+                  >
+                    <div className="absolute inset-0 pointer-events-none">
+                      {Array.from({ length: 20 }).map((_, i) => (
+                        <motion.div
+                          key={`streak-confetti-${i}`}
+                          initial={{ y: "50%", x: `${5 + (i * 4.5)}%`, opacity: 1, scale: 0 }}
+                          animate={{ y: "-100%", opacity: 0, scale: 1, rotate: 360 * (i % 2 === 0 ? 1 : -1) }}
+                          transition={{ duration: 1.5, delay: 1.1 + i * 0.05, ease: "easeOut" }}
+                          className="absolute w-2.5 h-2.5 rounded-full"
+                          style={{ backgroundColor: confettiColors[i % confettiColors.length] }}
+                        />
+                      ))}
+                    </div>
+                    <motion.div
+                      animate={{ rotate: [0, -10, 10, -10, 10, 0], scale: [1, 1.2, 1] }}
+                      transition={{ duration: 0.8, delay: 1.2 }}
+                      className="text-4xl mb-2"
+                    >
+                      🏆
+                    </motion.div>
+                    <p className="text-primary-foreground font-extrabold font-display text-lg">
+                      {streakMilestone}-Day Streak! 🎉
+                    </p>
+                    <p className="text-primary-foreground/80 text-sm mt-1">
+                      You've worked out {streakMilestone} days in a row — incredible dedication!
+                    </p>
+                    <div className="flex justify-center gap-1 mt-3">
+                      {Array.from({ length: Math.min(streakMilestone, 7) }).map((_, i) => (
+                        <motion.div
+                          key={i}
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ delay: 1.4 + i * 0.08, type: "spring" }}
+                        >
+                          <Flame className="w-4 h-4 text-primary-foreground" />
+                        </motion.div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
 
                 {/* Hydration Reminder */}
                 <motion.div
