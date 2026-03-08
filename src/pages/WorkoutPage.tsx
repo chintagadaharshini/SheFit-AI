@@ -87,9 +87,13 @@ const WorkoutPage = () => {
 
   const handleComplete = () => {
     if (workout) {
-      completeWorkout(workout.calorieEstimate);
+      const { progress, newMilestone } = completeWorkout(workout.calorieEstimate);
       setCompleted(true);
       setCompletedCount(workout.exercises.length);
+      setCurrentStreak(progress.currentStreak);
+      setLongestStreak(progress.longestStreak);
+      setNextMilestone(getNextMilestone(progress.currentStreak));
+      setStreakMilestone(newMilestone);
       toast.success("Workout completed! Great job! 🎉");
     }
   };
