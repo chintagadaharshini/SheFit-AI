@@ -319,6 +319,7 @@ const WorkoutPage = () => {
               </motion.div>
             )}
 
+            <div className="bg-card rounded-2xl p-6 border border-border shadow-card">
               <div className="flex items-center justify-between mb-5">
                 <div>
                   <h2 className="text-lg font-bold font-display">Your Workout</h2>
