@@ -54,20 +54,6 @@ const HomePage = () => {
         </div>
       </motion.div>
 
-      {/* Stats */}
-      <motion.div variants={item} className="grid grid-cols-3 gap-3">
-        {stats.map((stat, i) => (
-          <motion.div
-            key={stat.label}
-            whileHover={{ scale: 1.03 }}
-            className={`${stat.color} rounded-2xl p-4 text-center shadow-card border border-border/20`}
-          >
-            <stat.icon className="w-5 h-5 mx-auto mb-2 opacity-60" />
-            <p className="text-2xl font-bold font-display">{stat.value}</p>
-            <p className="text-[11px] opacity-60 mt-0.5 font-medium">{stat.label}</p>
-          </motion.div>
-        ))}
-      </motion.div>
 
       {/* Daily Quote */}
       <motion.div variants={item} className="bg-warm/60 rounded-2xl p-5 shadow-card border border-warm/30">
