@@ -299,6 +299,7 @@ const HomePage = () => {
       {/* Quick Links */}
       <motion.div variants={item} className="space-y-3">
         <h2 className="text-lg font-extrabold font-display">Quick Start</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {quickLinks.map((link, i) => (
           <motion.div
             key={link.label}
