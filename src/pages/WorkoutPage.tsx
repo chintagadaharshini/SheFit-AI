@@ -445,6 +445,75 @@ const WorkoutPage = () => {
               </p>
             </motion.div>
 
+            {/* Smart Weekly Fitness Plan */}
+            {weeklyPlan && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, type: "spring", stiffness: 260, damping: 25 }}
+                className="bg-card rounded-2xl border border-border/50 shadow-card overflow-hidden"
+              >
+                <div className="bg-gradient-to-r from-primary/10 to-secondary/10 px-5 py-3 flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-lg gradient-hero flex items-center justify-center shadow-sm">
+                    <Calendar className="w-4 h-4 text-primary-foreground" />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-extrabold text-primary uppercase tracking-widest">AI Powered</p>
+                    <p className="font-bold font-display text-sm">Your 7-Day Fitness Plan</p>
+                  </div>
+                </div>
+                <div className="p-4 space-y-2">
+                  {weeklyPlan.days.map((d, i) => {
+                    const today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date().getDay()];
+                    const isToday = d.day === today;
+                    return (
+                      <motion.div
+                        key={d.day}
+                        initial={{ opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.5 + i * 0.05 }}
+                        className={`flex items-center gap-3 p-3 rounded-xl transition-all ${
+                          isToday
+                            ? "bg-primary/10 border border-primary/20 shadow-sm"
+                            : d.isRest
+                            ? "bg-muted/30"
+                            : "bg-muted/50"
+                        }`}
+                      >
+                        <span className="text-lg w-8 text-center">{d.emoji}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <p className={`font-bold text-sm ${isToday ? "text-primary" : ""}`}>
+                              {d.day}
+                              {isToday && <span className="text-[10px] ml-1.5 font-extrabold text-primary bg-primary/10 px-1.5 py-0.5 rounded-md">TODAY</span>}
+                            </p>
+                          </div>
+                          <p className={`text-xs ${d.isRest ? "text-muted-foreground italic" : "text-muted-foreground"}`}>
+                            {d.focus}
+                          </p>
+                        </div>
+                        {!d.isRest && (
+                          <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded-lg">
+                            {d.duration}m
+                          </span>
+                        )}
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* AI Coach explanation */}
+                <div className="px-4 pb-4">
+                  <div className="flex gap-3 bg-primary/5 rounded-xl p-3.5">
+                    <Brain className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      <span className="font-bold text-foreground">SheFit Coach:</span> {weeklyPlan.coachExplanation}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
             {!completed ? (
               <motion.button
                 whileHover={{ scale: 1.01 }}
