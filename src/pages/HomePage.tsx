@@ -93,7 +93,7 @@ const HomePage = () => {
               <Heart className="w-3.5 h-3.5 text-primary-foreground" />
               <span className="text-xs font-semibold text-primary-foreground">Your Smart Coach</span>
             </motion.div>
-            <h1 className="text-3xl md:text-4xl font-extrabold font-display text-primary-foreground mb-2 leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold font-display text-primary-foreground mb-2 leading-tight">
               Hey {firstName}! ✨
             </h1>
             <p className="text-base text-primary-foreground/80 mb-6 max-w-sm font-medium">
