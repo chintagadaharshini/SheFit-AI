@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
-import { generateWorkout, completeWorkout, getDailyQuote, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
+import { generateWorkout, completeWorkout, getDailyQuote, generateCoachMessage, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 
