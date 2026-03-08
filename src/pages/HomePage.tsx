@@ -30,6 +30,29 @@ const HomePage = () => {
   const progress = getProgress();
   const [bannerIndex, setBannerIndex] = useState(0);
 
+  // Daily AI recommendation — deterministic per day
+  const dailyRecommendation = (() => {
+    const dayOfYear = Math.floor(
+      (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
+    );
+    const goals: Goal[] = ["stay-fit", "lose-weight", "build-strength", "improve-flexibility"];
+    const moods: Mood[] = ["energetic", "normal", "normal", "energetic"];
+    const durations = [15, 20, 15, 20];
+    const idx = dayOfYear % goals.length;
+    const goal = goals[idx];
+    const mood = moods[idx];
+    const time = durations[idx];
+    const plan = generateWorkout(goal, mood, time);
+    const coachMsg = generateCoachMessage(goal, mood, time);
+    const goalLabels: Record<Goal, string> = {
+      "stay-fit": "Full Body Balance",
+      "lose-weight": "Fat Burn Blast",
+      "build-strength": "Strength Builder",
+      "improve-flexibility": "Flex & Flow",
+    };
+    return { plan, coachMsg, title: goalLabels[goal], time, goal };
+  })();
+
   useEffect(() => {
     const interval = setInterval(() => {
       setBannerIndex((prev) => (prev + 1) % bannerQuotes.length);
