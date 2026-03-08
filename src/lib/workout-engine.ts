@@ -117,6 +117,31 @@ export function generateWorkout(goal: Goal, mood: Mood, time: number): WorkoutPl
   };
 }
 
+export function generateCoachMessage(goal: Goal, mood: Mood, time: number): string {
+  const goalMessages: Record<Goal, string> = {
+    "lose-weight": "calorie-burning cardio and strength moves to maximize fat loss",
+    "stay-fit": "a balanced mix of cardio, strength, and flexibility for overall wellness",
+    "build-strength": "strength and core exercises to build lean muscle safely",
+    "improve-flexibility": "mobility and core activation to improve flexibility safely",
+  };
+
+  const moodMessages: Record<Mood, string> = {
+    energetic: "Since you're feeling energetic, we've dialed up the intensity to match your vibe",
+    normal: "With your balanced energy today, we've kept the intensity moderate and effective",
+    tired: "Since you're feeling tired, we've chosen gentler movements to keep you active without overdoing it",
+    stressed: "Because you're feeling stressed, we've included calming, rhythmic exercises to help you unwind",
+  };
+
+  const goalLabel: Record<Goal, string> = {
+    "lose-weight": "weight loss",
+    "stay-fit": "staying fit",
+    "build-strength": "building strength",
+    "improve-flexibility": "flexibility",
+  };
+
+  return `${moodMessages[mood]}. With your ${time}-minute ${goalLabel[goal]} session, this workout focuses on ${goalMessages[goal]}. You've got this! 💪`;
+}
+
 const motivationalQuotes = [
   "She believed she could, so she did. 💪",
   "Strong is the new beautiful. ✨",

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
-import { generateWorkout, completeWorkout, getDailyQuote, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
+import { generateWorkout, completeWorkout, getDailyQuote, generateCoachMessage, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 
@@ -42,6 +42,7 @@ const WorkoutPage = () => {
   const [time, setTime] = useState<number | null>(null);
   const [age, setAge] = useState("");
   const [workout, setWorkout] = useState<WorkoutPlan | null>(null);
+  const [coachMessage, setCoachMessage] = useState("");
   const [completed, setCompleted] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
 
@@ -49,6 +50,7 @@ const WorkoutPage = () => {
     if (!goal || !mood || !time) return;
     const plan = generateWorkout(goal, mood, time);
     setWorkout(plan);
+    setCoachMessage(generateCoachMessage(goal, mood, time));
     setStep(4);
   };
 
@@ -68,6 +70,7 @@ const WorkoutPage = () => {
     setTime(null);
     setAge("");
     setWorkout(null);
+    setCoachMessage("");
     setCompleted(false);
     setCompletedCount(0);
   };
@@ -294,6 +297,27 @@ const WorkoutPage = () => {
               <Sparkles className="w-5 h-5 text-lavender-foreground flex-shrink-0" />
               <p className="text-sm font-medium text-lavender-foreground italic">{randomMotivation}</p>
             </motion.div>
+
+            {/* AI Coach Message */}
+            {coachMessage && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 }}
+                className="bg-card rounded-2xl p-5 border border-border shadow-card space-y-3"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-lavender flex items-center justify-center shadow-soft">
+                    <Brain className="w-4 h-4 text-primary-foreground" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm font-display">SheFit AI Coach</p>
+                    <p className="text-xs text-muted-foreground">Personalized insight</p>
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{coachMessage}</p>
+              </motion.div>
+            )}
 
             <div className="bg-card rounded-2xl p-6 border border-border shadow-card">
               <div className="flex items-center justify-between mb-5">
