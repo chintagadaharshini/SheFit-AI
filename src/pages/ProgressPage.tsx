@@ -17,8 +17,9 @@ const ProgressPage = () => {
 
   const statCards = [
     { label: "Total Workouts", value: progress.workoutsCompleted, icon: Trophy, gradient: "from-primary to-primary/70" },
-    { label: "Current Streak", value: `${progress.currentStreak}d`, icon: Flame, gradient: "from-secondary to-secondary/70" },
-    { label: "Calories Burned", value: progress.totalCalories, icon: Zap, gradient: "from-primary/80 to-secondary/80" },
+    { label: "Current Streak", value: `${progress.currentStreak}🔥`, icon: Flame, gradient: "from-secondary to-secondary/70" },
+    { label: "Longest Streak", value: `${progress.longestStreak}d`, icon: Calendar, gradient: "from-primary/80 to-secondary/80" },
+    { label: "Calories Burned", value: progress.totalCalories, icon: Zap, gradient: "from-secondary/80 to-primary/80" },
   ];
 
   return (
