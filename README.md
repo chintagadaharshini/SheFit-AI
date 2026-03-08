@@ -1,73 +1,74 @@
-# Welcome to your Lovable project
+# SheFit AI 🏋️‍♀️
 
-## Project info
+SheFit AI is an AI-powered fitness assistant designed to help women create personalized workout routines, stay consistent with their fitness goals, and track their progress through a simple and accessible interface.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Built for the **#SheBuilds challenge**, this project focuses on making fitness planning smarter and more personalized using AI.
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## 🌐 Live Demo
+https://shefit-ai-home.lovable.app/
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## ✨ Features
 
-Changes made via Lovable will be committed automatically to this repo.
+### 🤖 AI Workout Generator
+Users can generate personalized workout plans based on their fitness goals and preferences.
 
-**Use your preferred IDE**
+### 📅 Weekly Workout Plans
+The app provides structured weekly workout schedules to help users stay organized and consistent.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### 📊 Progress Dashboard
+Users can view their workout plans and monitor their progress through a clean dashboard interface.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### 🔥 Streak Tracking
+Encourages consistency by tracking workout streaks and motivating users to maintain healthy habits.
 
-Follow these steps:
+### 👤 User Profile
+Allows users to manage their personal fitness information and preferences.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### 📱 Mobile-First Design
+The application is optimized for mobile devices, providing a smooth and intuitive vertical interface.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+---
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 🛠️ Tech Stack
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+- Frontend: React
+- Styling: Tailwind CSS
+- AI-assisted development
+- Built and deployed using Lovable
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 🎯 Project Goal
 
-**Use GitHub Codespaces**
+Many people struggle to create structured workout plans that match their goals.  
+SheFit AI simplifies this by using AI to generate personalized workout routines and provide a clear fitness roadmap.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The goal is to make fitness guidance **accessible, motivating, and easy to follow.**
 
-## What technologies are used for this project?
+---
 
-This project is built with:
+## 🚀 Future Improvements
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- AI workout recommendations based on progress
+- Nutrition guidance
+- Workout reminders and notifications
+- Community challenges
+- Fitness analytics
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## 💡 Inspiration
 
-## Can I connect a custom domain to my Lovable project?
+This project was built as part of the **#SheBuilds initiative**, encouraging women to innovate and build impactful tech solutions.
 
-Yes, you can!
+---
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 👩‍💻 Author
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+**Chintagada Harshini**
+
+Built with curiosity, creativity, and AI.
