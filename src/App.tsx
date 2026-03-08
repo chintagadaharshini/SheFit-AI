@@ -2,15 +2,25 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { hasProfile } from "@/lib/profile";
 import BottomNav from "@/components/BottomNav";
 import HomePage from "@/pages/HomePage";
 import WorkoutPage from "@/pages/WorkoutPage";
 import ProgressPage from "@/pages/ProgressPage";
 import MotivationPage from "@/pages/MotivationPage";
+import ProfilePage from "@/pages/ProfilePage";
+import OnboardingPage from "@/pages/OnboardingPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
+
+const RequireProfile = ({ children }: { children: React.ReactNode }) => {
+  if (!hasProfile()) {
+    return <Navigate to="/onboarding" replace />;
+  }
+  return <>{children}</>;
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -18,34 +28,45 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <div className="min-h-screen pb-20">
-          <header className="sticky top-0 z-40 bg-card/70 backdrop-blur-xl border-b border-border/50">
-            <div className="max-w-lg mx-auto px-5 h-16 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl gradient-hero flex items-center justify-center shadow-soft">
-                  <span className="text-sm font-bold text-primary-foreground">S</span>
+        <Routes>
+          <Route path="/onboarding" element={<OnboardingPage />} />
+          <Route
+            path="/*"
+            element={
+              <RequireProfile>
+                <div className="min-h-screen pb-20">
+                  <header className="sticky top-0 z-40 bg-card/70 backdrop-blur-xl border-b border-border/50">
+                    <div className="max-w-lg mx-auto px-5 h-16 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 rounded-xl gradient-hero flex items-center justify-center shadow-soft">
+                          <span className="text-sm font-bold text-primary-foreground">S</span>
+                        </div>
+                        <div>
+                          <span className="text-lg font-extrabold font-display text-primary">SheFit</span>
+                          <span className="text-lg font-extrabold font-display text-secondary ml-0.5">AI</span>
+                        </div>
+                      </div>
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm">
+                        <span className="text-xs font-bold text-primary-foreground">👤</span>
+                      </div>
+                    </div>
+                  </header>
+                  <main className="max-w-lg mx-auto px-5 py-6">
+                    <Routes>
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/workout" element={<WorkoutPage />} />
+                      <Route path="/progress" element={<ProgressPage />} />
+                      <Route path="/motivation" element={<MotivationPage />} />
+                      <Route path="/profile" element={<ProfilePage />} />
+                      <Route path="*" element={<NotFound />} />
+                    </Routes>
+                  </main>
+                  <BottomNav />
                 </div>
-                <div>
-                  <span className="text-lg font-extrabold font-display text-primary">SheFit</span>
-                  <span className="text-lg font-extrabold font-display text-secondary ml-0.5">AI</span>
-                </div>
-              </div>
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm">
-                <span className="text-xs font-bold text-primary-foreground">👤</span>
-              </div>
-            </div>
-          </header>
-          <main className="max-w-lg mx-auto px-5 py-6">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/workout" element={<WorkoutPage />} />
-              <Route path="/progress" element={<ProgressPage />} />
-              <Route path="/motivation" element={<MotivationPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <BottomNav />
-        </div>
+              </RequireProfile>
+            }
+          />
+        </Routes>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

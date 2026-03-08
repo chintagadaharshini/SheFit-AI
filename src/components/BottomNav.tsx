@@ -1,5 +1,5 @@
 import { NavLink as RouterNavLink, useLocation } from "react-router-dom";
-import { Home, Dumbbell, BarChart3, Sparkles } from "lucide-react";
+import { Home, Dumbbell, BarChart3, Sparkles, User } from "lucide-react";
 import { motion } from "framer-motion";
 
 const navItems = [
@@ -7,6 +7,7 @@ const navItems = [
   { to: "/workout", label: "Workout", icon: Dumbbell },
   { to: "/progress", label: "Progress", icon: BarChart3 },
   { to: "/motivation", label: "Motivate", icon: Sparkles },
+  { to: "/profile", label: "Profile", icon: User },
 ];
 
 const BottomNav = () => {
@@ -23,7 +24,7 @@ const BottomNav = () => {
                 <RouterNavLink
                   key={item.to}
                   to={item.to}
-                  className="flex flex-col items-center gap-1 px-4 py-2 rounded-xl transition-all relative"
+                  className="flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-all relative"
                 >
                   {isActive && (
                     <motion.div
