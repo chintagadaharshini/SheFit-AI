@@ -69,6 +69,7 @@ const WorkoutPage = () => {
     setMood(null);
     setTime(null);
     setAge("");
+    setWorkout(null);
     setCoachMessage("");
     setCompleted(false);
     setCompletedCount(0);
