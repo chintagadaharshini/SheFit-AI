@@ -298,7 +298,27 @@ const WorkoutPage = () => {
               <p className="text-sm font-medium text-lavender-foreground italic">{randomMotivation}</p>
             </motion.div>
 
-            <div className="bg-card rounded-2xl p-6 border border-border shadow-card">
+            {/* AI Coach Message */}
+            {coachMessage && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35 }}
+                className="bg-card rounded-2xl p-5 border border-border shadow-card space-y-3"
+              >
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-lavender flex items-center justify-center shadow-soft">
+                    <Brain className="w-4 h-4 text-primary-foreground" />
+                  </div>
+                  <div>
+                    <p className="font-bold text-sm font-display">SheFit AI Coach</p>
+                    <p className="text-xs text-muted-foreground">Personalized insight</p>
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{coachMessage}</p>
+              </motion.div>
+            )}
+
               <div className="flex items-center justify-between mb-5">
                 <div>
                   <h2 className="text-lg font-bold font-display">Your Workout</h2>
