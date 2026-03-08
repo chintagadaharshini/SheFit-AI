@@ -533,6 +533,7 @@ const WorkoutPage = () => {
                     </div>
                   </div>
                 </motion.div>
+              </motion.div>
             )}
 
             <motion.button
