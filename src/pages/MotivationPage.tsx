@@ -85,6 +85,7 @@ const MotivationPage = () => {
       {/* Wellness Tips */}
       <motion.div variants={item} className="space-y-3">
         <h2 className="text-lg font-extrabold font-display">Wellness Tips</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {tips.map((tip) => (
           <motion.div
             key={tip.title}
