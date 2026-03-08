@@ -112,7 +112,7 @@ const HomePage = () => {
       </motion.div>
 
       {/* Stats Row */}
-      <motion.div variants={item} className="grid grid-cols-3 gap-3">
+      <motion.div variants={item} className="grid grid-cols-3 gap-3 md:gap-4">
         {stats.map((stat) => (
           <motion.div
             key={stat.label}
