@@ -110,6 +110,7 @@ const WorkoutPage = () => {
     setTime(null);
     setAge(profile ? String(profile.age) : "");
     setWorkout(null);
+    setWeeklyPlan(null);
     setCoachMessage("");
     setCompleted(false);
     setCompletedCount(0);
