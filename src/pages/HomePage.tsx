@@ -29,6 +29,8 @@ const bannerQuotes = [
 const HomePage = () => {
   const quote = getDailyQuote();
   const progress = getProgress();
+  const profile = getProfile();
+  const firstName = profile?.name?.split(" ")[0] || "Queen";
   const [bannerIndex, setBannerIndex] = useState(0);
 
   // Daily AI recommendation — deterministic per day
