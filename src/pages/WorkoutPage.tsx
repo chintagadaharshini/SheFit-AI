@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
 import { generateWorkout, completeWorkout, getDailyQuote, generateCoachMessage, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
@@ -36,6 +37,7 @@ const stepVariants = {
 };
 
 const WorkoutPage = () => {
+  const [searchParams] = useSearchParams();
   const [step, setStep] = useState(0);
   const [goal, setGoal] = useState<Goal | null>(null);
   const [mood, setMood] = useState<Mood | null>(null);
@@ -45,6 +47,19 @@ const WorkoutPage = () => {
   const [coachMessage, setCoachMessage] = useState("");
   const [completed, setCompleted] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
+
+  useEffect(() => {
+    const emergency = searchParams.get("emergency");
+    if (emergency === "10") {
+      const plan = generateWorkout("stay-fit", "normal", 10);
+      setGoal("stay-fit");
+      setMood("normal");
+      setTime(10);
+      setWorkout(plan);
+      setCoachMessage(generateCoachMessage("stay-fit", "normal", 10));
+      setStep(4);
+    }
+  }, [searchParams]);
 
   const handleGenerate = () => {
     if (!goal || !mood || !time) return;
