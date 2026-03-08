@@ -41,11 +41,12 @@ const confettiColors = ["hsl(268,60%,50%)", "hsl(12,80%,65%)", "hsl(160,45%,50%)
 
 const WorkoutPage = () => {
   const [searchParams] = useSearchParams();
-  const [step, setStep] = useState(0);
-  const [goal, setGoal] = useState<Goal | null>(null);
+  const profile = getProfile();
+  const [step, setStep] = useState(profile ? 1 : 0);
+  const [goal, setGoal] = useState<Goal | null>(profile?.goal || null);
   const [mood, setMood] = useState<Mood | null>(null);
   const [time, setTime] = useState<number | null>(null);
-  const [age, setAge] = useState("");
+  const [age, setAge] = useState(profile ? String(profile.age) : "");
   const [workout, setWorkout] = useState<WorkoutPlan | null>(null);
   const [coachMessage, setCoachMessage] = useState("");
   const [completed, setCompleted] = useState(false);
