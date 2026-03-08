@@ -25,35 +25,56 @@ const RequireProfile = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
 };
 
+const ThemeToggle = () => {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      onClick={toggleTheme}
+      className="w-8 h-8 rounded-full bg-muted flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
+      aria-label="Toggle theme"
+    >
+      {theme === "light" ? (
+        <Moon className="w-4 h-4 text-foreground" />
+      ) : (
+        <Sun className="w-4 h-4 text-foreground" />
+      )}
+    </button>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/onboarding" element={<OnboardingPage />} />
-          <Route
-            path="/*"
-            element={
-              <RequireProfile>
-                <div className="min-h-screen pb-20">
-                  <header className="sticky top-0 z-40 bg-card/70 backdrop-blur-xl border-b border-border/50">
-                    <div className="max-w-lg mx-auto px-5 h-16 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-xl gradient-hero flex items-center justify-center shadow-soft">
-                          <span className="text-sm font-bold text-primary-foreground">S</span>
+    <ThemeProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/onboarding" element={<OnboardingPage />} />
+            <Route
+              path="/*"
+              element={
+                <RequireProfile>
+                  <div className="min-h-screen pb-20">
+                    <header className="sticky top-0 z-40 bg-card/70 backdrop-blur-xl border-b border-border/50">
+                      <div className="max-w-lg mx-auto px-5 h-16 flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-xl gradient-hero flex items-center justify-center shadow-soft">
+                            <span className="text-sm font-bold text-primary-foreground">S</span>
+                          </div>
+                          <div>
+                            <span className="text-lg font-extrabold font-display text-primary">SheFit</span>
+                            <span className="text-lg font-extrabold font-display text-secondary ml-0.5">AI</span>
+                          </div>
                         </div>
-                        <div>
-                          <span className="text-lg font-extrabold font-display text-primary">SheFit</span>
-                          <span className="text-lg font-extrabold font-display text-secondary ml-0.5">AI</span>
+                        <div className="flex items-center gap-2">
+                          <ThemeToggle />
+                          <Link to="/profile" className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-transform">
+                            <span className="text-xs font-bold text-primary-foreground">👤</span>
+                          </Link>
                         </div>
                       </div>
-                      <Link to="/profile" className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-transform">
-                        <span className="text-xs font-bold text-primary-foreground">👤</span>
-                      </Link>
-                    </div>
-                  </header>
+                    </header>
                   <main className="max-w-lg mx-auto px-5 py-6">
                     <Routes>
                       <Route path="/" element={<HomePage />} />
