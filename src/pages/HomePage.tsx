@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight, TrendingUp, Zap, Clock, Play, Target } from "lucide-react";
+import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight, TrendingUp, Zap, Clock, Play, Target, Quote } from "lucide-react";
 import { getDailyQuote, getProgress } from "@/lib/workout-engine";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
 
