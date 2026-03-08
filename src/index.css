@@ -94,47 +94,76 @@
   }
 
   .dark {
-    --background: 240 5% 10%;
-    --foreground: 0 0% 98%;
-    --card: 240 3% 15%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 5% 26%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 328 85% 70%;
-    --primary-foreground: 336 83% 17%;
-    --secondary: 240 3% 46%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3% 46%;
-    --muted-foreground: 0 0% 98%;
-    --accent: 343 87% 15%;
-    --accent-foreground: 351 94% 71%;
+    --background: 222 30% 10%;
+    --foreground: 210 20% 93%;
+
+    --card: 222 25% 14%;
+    --card-foreground: 210 20% 93%;
+
+    --popover: 222 25% 16%;
+    --popover-foreground: 210 20% 93%;
+
+    --primary: 12 80% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 268 45% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 222 20% 22%;
+    --muted-foreground: 210 15% 65%;
+
+    --accent: 268 35% 20%;
+    --accent-foreground: 268 45% 80%;
+
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 85% 97%;
-    --border: 240 5% 33%;
-    --input: 240 5% 33%;
-    --ring: 328 85% 70%;
-    --sidebar-background: 270 18% 8%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 328 85% 70%;
-    --sidebar-primary-foreground: 336 83% 17%;
-    --sidebar-accent: 351 94% 71%;
-    --sidebar-accent-foreground: 343 87% 15%;
-    --sidebar-border: 240 5% 33%;
-    --sidebar-ring: 328 85% 70%;
-    --chart-1: 327 87% 81%;
-    --chart-2: 352 95% 81%;
-    --chart-3: 328 85% 70%;
-    --chart-4: 351 94% 71%;
-    --chart-5: 240 5% 33%;
-    --sidebar: 240 3% 15%;
-    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-    --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
-    --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
-    --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
-    --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
-    --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+
+    --border: 222 20% 22%;
+    --input: 222 20% 22%;
+    --ring: 12 80% 65%;
+
+    --warm: 25 40% 18%;
+    --warm-foreground: 25 60% 75%;
+    --mint: 160 30% 16%;
+    --mint-foreground: 160 40% 70%;
+    --lavender: 268 30% 18%;
+    --lavender-foreground: 268 40% 75%;
+    --peach: 15 40% 18%;
+    --peach-foreground: 15 50% 75%;
+    --coral: 12 80% 65%;
+    --coral-foreground: 0 0% 100%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(268 50% 45%), hsl(12 80% 60%));
+    --gradient-bg: linear-gradient(160deg, hsl(222 30% 10%), hsl(222 25% 12%));
+    --gradient-card: linear-gradient(135deg, hsl(222 25% 14%), hsl(222 20% 16%));
+    --shadow-soft: 0 8px 32px -8px hsl(0 0% 0% / 0.4);
+    --shadow-card: 0 2px 16px -4px hsl(0 0% 0% / 0.3);
+    --shadow-elevated: 0 16px 48px -12px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 222 30% 8%;
+    --sidebar-foreground: 210 20% 93%;
+    --sidebar-primary: 12 80% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 268 45% 65%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 20% 22%;
+    --sidebar-ring: 12 80% 65%;
+
+    --chart-1: 12 80% 65%;
+    --chart-2: 268 45% 65%;
+    --chart-3: 328 70% 65%;
+    --chart-4: 160 40% 55%;
+    --chart-5: 222 20% 40%;
+    --sidebar: 222 25% 14%;
+
+    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.15);
+    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.15);
+    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.2), 0 1px 2px -1px hsl(0 0% 0% / 0.2);
+    --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.2), 0 1px 2px -1px hsl(0 0% 0% / 0.2);
+    --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.25), 0 2px 4px -1px hsl(0 0% 0% / 0.25);
+    --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.3), 0 4px 6px -1px hsl(0 0% 0% / 0.3);
+    --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.35), 0 8px 10px -1px hsl(0 0% 0% / 0.35);
+    --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.5);
   }
 }
 
