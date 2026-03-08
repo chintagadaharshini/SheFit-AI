@@ -14,9 +14,28 @@ const item = {
   show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 25 } },
 };
 
+const bannerQuotes = [
+  "She believed she could, so she did. 💪",
+  "Strong women don't wait — they create. ✨",
+  "Your only limit is you. Rise and shine, queen! 👑",
+  "Confidence is built one rep at a time. 🔥",
+  "Move your body, free your mind. 🦋",
+  "You are stronger than yesterday. Keep going! 🌟",
+  "Sweat now, sparkle later. 💎",
+  "Be the energy you want to attract. ⚡",
+];
+
 const HomePage = () => {
   const quote = getDailyQuote();
   const progress = getProgress();
+  const [bannerIndex, setBannerIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBannerIndex((prev) => (prev + 1) % bannerQuotes.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   const stats = [
     { label: "Workouts", value: progress.workoutsCompleted, icon: Trophy, gradient: "from-primary to-primary/70" },
