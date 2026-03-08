@@ -76,7 +76,7 @@ const HomePage = () => {
   ];
 
   return (
-    <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
+    <motion.div variants={container} initial="hidden" animate="show" className="space-y-6 max-w-4xl mx-auto">
       {/* Hero Section */}
       <motion.div variants={item} className="relative overflow-hidden rounded-3xl shadow-elevated">
         <div className="gradient-hero p-8 md:p-10">
@@ -93,7 +93,7 @@ const HomePage = () => {
               <Heart className="w-3.5 h-3.5 text-primary-foreground" />
               <span className="text-xs font-semibold text-primary-foreground">Your Smart Coach</span>
             </motion.div>
-            <h1 className="text-3xl md:text-4xl font-extrabold font-display text-primary-foreground mb-2 leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold font-display text-primary-foreground mb-2 leading-tight">
               Hey {firstName}! ✨
             </h1>
             <p className="text-base text-primary-foreground/80 mb-6 max-w-sm font-medium">
@@ -112,7 +112,7 @@ const HomePage = () => {
       </motion.div>
 
       {/* Stats Row */}
-      <motion.div variants={item} className="grid grid-cols-3 gap-3">
+      <motion.div variants={item} className="grid grid-cols-3 gap-3 md:gap-4">
         {stats.map((stat) => (
           <motion.div
             key={stat.label}
@@ -299,6 +299,7 @@ const HomePage = () => {
       {/* Quick Links */}
       <motion.div variants={item} className="space-y-3">
         <h2 className="text-lg font-extrabold font-display">Quick Start</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {quickLinks.map((link, i) => (
           <motion.div
             key={link.label}
@@ -320,6 +321,7 @@ const HomePage = () => {
             </Link>
           </motion.div>
         ))}
+        </div>
       </motion.div>
     </motion.div>
   );

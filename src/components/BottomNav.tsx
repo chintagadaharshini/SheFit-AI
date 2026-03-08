@@ -14,7 +14,7 @@ const BottomNav = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden">
       <div className="max-w-lg mx-auto px-4 pb-1">
         <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl shadow-elevated mx-2 mb-2">
           <div className="flex justify-around items-center h-16">

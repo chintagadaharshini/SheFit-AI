@@ -135,7 +135,7 @@ const WorkoutPage = () => {
   const randomMotivation = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
 
   return (
-    <div className="max-w-lg mx-auto space-y-6">
+    <div className="max-w-2xl mx-auto space-y-6">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}

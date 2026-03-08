@@ -45,7 +45,7 @@ const MotivationPage = () => {
   };
 
   return (
-    <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
+    <motion.div variants={container} initial="hidden" animate="show" className="space-y-6 max-w-3xl mx-auto">
       <motion.div variants={item} className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-2xl gradient-hero flex items-center justify-center shadow-soft">
           <Sparkles className="w-5 h-5 text-primary-foreground" />
@@ -85,6 +85,7 @@ const MotivationPage = () => {
       {/* Wellness Tips */}
       <motion.div variants={item} className="space-y-3">
         <h2 className="text-lg font-extrabold font-display">Wellness Tips</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {tips.map((tip) => (
           <motion.div
             key={tip.title}
@@ -100,6 +101,7 @@ const MotivationPage = () => {
             </div>
           </motion.div>
         ))}
+        </div>
       </motion.div>
     </motion.div>
   );
