@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { hasProfile } from "@/lib/profile";
+import { ThemeProvider, useTheme } from "@/components/ThemeProvider";
+import { Sun, Moon } from "lucide-react";
 import BottomNav from "@/components/BottomNav";
 import HomePage from "@/pages/HomePage";
 import WorkoutPage from "@/pages/WorkoutPage";
