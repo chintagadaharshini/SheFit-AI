@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw } from "lucide-react";
-import { generateWorkout, completeWorkout, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
+import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
+import { generateWorkout, completeWorkout, getDailyQuote, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
+import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
 
 const goals: { value: Goal; label: string; icon: React.ReactNode; color: string }[] = [
@@ -20,6 +21,20 @@ const moods: { value: Mood; label: string; emoji: string; desc: string }[] = [
 
 const times = [10, 15, 20, 30];
 
+const motivationalMessages = [
+  "You've got this, queen! 👑",
+  "Your body will thank you! 💖",
+  "Every rep brings you closer to your goals! 🌟",
+  "Strong women lift each other up — and weights! 💪",
+  "Today's effort is tomorrow's strength! ✨",
+];
+
+const stepVariants = {
+  enter: { opacity: 0, x: 40, scale: 0.96 },
+  center: { opacity: 1, x: 0, scale: 1 },
+  exit: { opacity: 0, x: -40, scale: 0.96 },
+};
+
 const WorkoutPage = () => {
   const [step, setStep] = useState(0);
   const [goal, setGoal] = useState<Goal | null>(null);
@@ -28,6 +43,7 @@ const WorkoutPage = () => {
   const [age, setAge] = useState("");
   const [workout, setWorkout] = useState<WorkoutPlan | null>(null);
   const [completed, setCompleted] = useState(false);
+  const [completedCount, setCompletedCount] = useState(0);
 
   const handleGenerate = () => {
     if (!goal || !mood || !time) return;
@@ -40,6 +56,7 @@ const WorkoutPage = () => {
     if (workout) {
       completeWorkout(workout.calorieEstimate);
       setCompleted(true);
+      setCompletedCount(workout.exercises.length);
       toast.success("Workout completed! Great job! 🎉");
     }
   };
@@ -52,29 +69,61 @@ const WorkoutPage = () => {
     setAge("");
     setWorkout(null);
     setCompleted(false);
+    setCompletedCount(0);
   };
+
+  const progressPercent = workout
+    ? completed
+      ? 100
+      : 0
+    : step < 4
+      ? (step / 4) * 100
+      : 0;
+
+  const randomMotivation = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
 
   return (
     <div className="max-w-lg mx-auto space-y-6">
-      <div className="flex items-center gap-3 mb-2">
-        <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex items-center gap-3 mb-2"
+      >
+        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center shadow-soft">
           <Dumbbell className="w-5 h-5 text-primary-foreground" />
         </div>
         <div>
           <h1 className="text-2xl font-bold font-display">Generate Workout</h1>
           <p className="text-sm text-muted-foreground">AI-powered routine just for you</p>
         </div>
-      </div>
+      </motion.div>
+
+      {/* Progress Bar */}
+      <motion.div
+        initial={{ opacity: 0, scaleX: 0.8 }}
+        animate={{ opacity: 1, scaleX: 1 }}
+        className="space-y-2"
+      >
+        <div className="flex justify-between text-xs text-muted-foreground font-medium">
+          <span>{step < 4 ? `Step ${step + 1} of 4` : completed ? "Complete!" : "Your Workout"}</span>
+          <span>{Math.round(progressPercent)}%</span>
+        </div>
+        <Progress value={progressPercent} className="h-2.5 bg-muted/60" />
+      </motion.div>
 
       {/* Progress dots */}
       {step < 4 && (
         <div className="flex gap-2 justify-center">
           {[0, 1, 2, 3].map((s) => (
-            <div
+            <motion.div
               key={s}
-              className={`h-2 rounded-full transition-all ${
-                s <= step ? "w-8 bg-primary" : "w-2 bg-muted"
-              }`}
+              animate={{
+                width: s <= step ? 32 : 8,
+                backgroundColor: s <= step ? "hsl(var(--primary))" : "hsl(var(--muted))",
+              }}
+              transition={{ type: "spring", stiffness: 300, damping: 25 }}
+              className="h-2 rounded-full"
             />
           ))}
         </div>
@@ -83,161 +132,252 @@ const WorkoutPage = () => {
       <AnimatePresence mode="wait">
         {/* Step 0: Age */}
         {step === 0 && (
-          <motion.div key="age" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
-            <h2 className="text-lg font-semibold font-display">How old are you?</h2>
-            <input
-              type="number"
-              value={age}
-              onChange={(e) => setAge(e.target.value)}
-              placeholder="Enter your age"
-              className="w-full px-4 py-3 rounded-xl bg-muted border border-border focus:outline-none focus:ring-2 focus:ring-primary text-foreground font-body"
-            />
-            <button
-              onClick={() => age && setStep(1)}
-              disabled={!age}
-              className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold disabled:opacity-50 transition-opacity"
-            >
-              Continue
-            </button>
+          <motion.div
+            key="age"
+            variants={stepVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="space-y-4"
+          >
+            <div className="bg-card rounded-2xl p-6 border border-border shadow-card space-y-4">
+              <h2 className="text-lg font-semibold font-display">How old are you?</h2>
+              <input
+                type="number"
+                value={age}
+                onChange={(e) => setAge(e.target.value)}
+                placeholder="Enter your age"
+                className="w-full px-4 py-3.5 rounded-xl bg-muted/50 border border-border focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary text-foreground font-body transition-all"
+              />
+              <button
+                onClick={() => age && setStep(1)}
+                disabled={!age}
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-primary/80 text-primary-foreground font-semibold disabled:opacity-40 transition-all shadow-soft hover:shadow-lg active:scale-[0.98]"
+              >
+                Continue
+              </button>
+            </div>
           </motion.div>
         )}
 
         {/* Step 1: Goal */}
         {step === 1 && (
-          <motion.div key="goal" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
-            <h2 className="text-lg font-semibold font-display">What's your fitness goal?</h2>
-            <div className="grid grid-cols-2 gap-3">
-              {goals.map((g) => (
-                <button
-                  key={g.value}
-                  onClick={() => { setGoal(g.value); setStep(2); }}
-                  className={`p-4 rounded-xl border-2 transition-all text-left ${
-                    goal === g.value ? "border-primary shadow-soft" : "border-border hover:border-primary/30"
-                  } ${g.color}`}
-                >
-                  <div className="mb-2">{g.icon}</div>
-                  <p className="font-semibold text-sm">{g.label}</p>
-                </button>
-              ))}
+          <motion.div
+            key="goal"
+            variants={stepVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="space-y-4"
+          >
+            <div className="bg-card rounded-2xl p-6 border border-border shadow-card space-y-4">
+              <h2 className="text-lg font-semibold font-display">What's your fitness goal?</h2>
+              <div className="grid grid-cols-2 gap-3">
+                {goals.map((g, i) => (
+                  <motion.button
+                    key={g.value}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                    onClick={() => { setGoal(g.value); setStep(2); }}
+                    className={`p-4 rounded-2xl border-2 transition-all text-left hover:scale-[1.02] active:scale-[0.98] ${
+                      goal === g.value ? "border-primary shadow-soft" : "border-border/50 hover:border-primary/30"
+                    } ${g.color}`}
+                  >
+                    <div className="mb-2 w-9 h-9 rounded-xl bg-background/30 flex items-center justify-center">{g.icon}</div>
+                    <p className="font-semibold text-sm">{g.label}</p>
+                  </motion.button>
+                ))}
+              </div>
             </div>
           </motion.div>
         )}
 
         {/* Step 2: Mood */}
         {step === 2 && (
-          <motion.div key="mood" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
-            <h2 className="text-lg font-semibold font-display">How are you feeling?</h2>
-            <div className="space-y-3">
-              {moods.map((m) => (
-                <button
-                  key={m.value}
-                  onClick={() => { setMood(m.value); setStep(3); }}
-                  className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 transition-all ${
-                    mood === m.value ? "border-primary shadow-soft bg-muted" : "border-border hover:border-primary/30 bg-card"
-                  }`}
-                >
-                  <span className="text-2xl">{m.emoji}</span>
-                  <div className="text-left">
-                    <p className="font-semibold">{m.label}</p>
-                    <p className="text-xs text-muted-foreground">{m.desc}</p>
-                  </div>
-                </button>
-              ))}
+          <motion.div
+            key="mood"
+            variants={stepVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="space-y-4"
+          >
+            <div className="bg-card rounded-2xl p-6 border border-border shadow-card space-y-4">
+              <h2 className="text-lg font-semibold font-display">How are you feeling?</h2>
+              <div className="space-y-3">
+                {moods.map((m, i) => (
+                  <motion.button
+                    key={m.value}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                    onClick={() => { setMood(m.value); setStep(3); }}
+                    className={`w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all hover:scale-[1.01] active:scale-[0.99] ${
+                      mood === m.value ? "border-primary shadow-soft bg-muted" : "border-border/50 hover:border-primary/30 bg-card"
+                    }`}
+                  >
+                    <span className="text-2xl w-10 h-10 rounded-xl bg-muted flex items-center justify-center">{m.emoji}</span>
+                    <div className="text-left">
+                      <p className="font-semibold">{m.label}</p>
+                      <p className="text-xs text-muted-foreground">{m.desc}</p>
+                    </div>
+                  </motion.button>
+                ))}
+              </div>
             </div>
           </motion.div>
         )}
 
         {/* Step 3: Time */}
         {step === 3 && (
-          <motion.div key="time" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
-            <h2 className="text-lg font-semibold font-display">How much time do you have?</h2>
-            <div className="grid grid-cols-2 gap-3">
-              {times.map((t) => (
-                <button
-                  key={t}
-                  onClick={() => { setTime(t); }}
-                  className={`p-4 rounded-xl border-2 transition-all flex items-center gap-3 ${
-                    time === t ? "border-primary shadow-soft bg-muted" : "border-border hover:border-primary/30 bg-card"
-                  }`}
-                >
-                  <Clock className="w-5 h-5 text-primary" />
-                  <span className="font-semibold">{t} min</span>
-                </button>
-              ))}
+          <motion.div
+            key="time"
+            variants={stepVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="space-y-4"
+          >
+            <div className="bg-card rounded-2xl p-6 border border-border shadow-card space-y-4">
+              <h2 className="text-lg font-semibold font-display">How much time do you have?</h2>
+              <div className="grid grid-cols-2 gap-3">
+                {times.map((t, i) => (
+                  <motion.button
+                    key={t}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                    onClick={() => setTime(t)}
+                    className={`p-4 rounded-2xl border-2 transition-all flex items-center gap-3 hover:scale-[1.02] active:scale-[0.98] ${
+                      time === t ? "border-primary shadow-soft bg-muted" : "border-border/50 hover:border-primary/30 bg-card"
+                    }`}
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
+                      <Clock className="w-4 h-4 text-primary" />
+                    </div>
+                    <span className="font-semibold">{t} min</span>
+                  </motion.button>
+                ))}
+              </div>
+              <button
+                onClick={handleGenerate}
+                disabled={!time}
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-primary/80 text-primary-foreground font-semibold disabled:opacity-40 transition-all flex items-center justify-center gap-2 shadow-soft hover:shadow-lg active:scale-[0.98]"
+              >
+                <Play className="w-4 h-4" /> Generate My Workout
+              </button>
             </div>
-            <button
-              onClick={handleGenerate}
-              disabled={!time}
-              className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold disabled:opacity-50 transition-opacity flex items-center justify-center gap-2"
-            >
-              <Play className="w-4 h-4" /> Generate My Workout
-            </button>
           </motion.div>
         )}
 
         {/* Step 4: Workout Plan */}
         {step === 4 && workout && (
-          <motion.div key="plan" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
-            <div className="bg-card rounded-xl p-5 border border-border shadow-card">
-              <div className="flex items-center justify-between mb-4">
+          <motion.div
+            key="plan"
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: "spring", stiffness: 260, damping: 25 }}
+            className="space-y-4"
+          >
+            {/* Motivational message */}
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="bg-gradient-to-r from-lavender to-peach rounded-2xl p-4 flex items-center gap-3 shadow-card"
+            >
+              <Sparkles className="w-5 h-5 text-lavender-foreground flex-shrink-0" />
+              <p className="text-sm font-medium text-lavender-foreground italic">{randomMotivation}</p>
+            </motion.div>
+
+            <div className="bg-card rounded-2xl p-6 border border-border shadow-card">
+              <div className="flex items-center justify-between mb-5">
                 <div>
                   <h2 className="text-lg font-bold font-display">Your Workout</h2>
                   <p className="text-sm text-muted-foreground">{workout.intensity} • {workout.totalTime} min</p>
                 </div>
-                <div className="text-right">
+                <div className="text-right bg-primary/10 rounded-xl px-4 py-2">
                   <p className="text-2xl font-bold text-primary font-display">~{workout.calorieEstimate}</p>
                   <p className="text-xs text-muted-foreground">cal burn</p>
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {workout.exercises.map((ex, i) => (
                   <motion.div
                     key={`${ex.name}-${i}`}
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 }}
-                    className="flex items-center gap-3 p-3 rounded-lg bg-muted"
+                    transition={{ delay: i * 0.06, type: "spring", stiffness: 300, damping: 25 }}
+                    className="flex items-center gap-3 p-3.5 rounded-xl bg-muted/50 border border-border/40 hover:bg-muted transition-colors"
                   >
-                    <span className="text-xl">{ex.icon}</span>
-                    <div className="flex-1">
+                    <span className="text-xl w-10 h-10 rounded-xl bg-card flex items-center justify-center shadow-sm border border-border/30">
+                      {ex.icon}
+                    </span>
+                    <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm">{ex.name}</p>
                       <p className="text-xs text-muted-foreground capitalize">{ex.category}</p>
                     </div>
-                    <span className="text-sm font-medium text-primary">{ex.reps}</span>
+                    <span className="text-sm font-medium text-primary bg-primary/10 px-2.5 py-1 rounded-lg">{ex.reps}</span>
                   </motion.div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-mint rounded-xl p-4 shadow-card">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="bg-mint/60 rounded-2xl p-4 shadow-card border border-mint/30"
+            >
               <p className="text-sm font-medium text-mint-foreground">🏠 Safe Home Workout</p>
               <p className="text-xs text-mint-foreground/80 mt-1">
                 All exercises are designed for small spaces, require no equipment, and are beginner-friendly.
               </p>
-            </div>
+            </motion.div>
 
             {!completed ? (
-              <button
+              <motion.button
+                whileHover={{ scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={handleComplete}
-                className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-primary to-primary/80 text-primary-foreground font-semibold flex items-center justify-center gap-2 shadow-soft"
               >
                 <CheckCircle2 className="w-4 h-4" /> Mark as Complete
-              </button>
+              </motion.button>
             ) : (
-              <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="text-center py-4">
-                <p className="text-2xl mb-2">🎉</p>
-                <p className="font-bold font-display text-lg">Amazing job!</p>
-                <p className="text-sm text-muted-foreground">You burned ~{workout.calorieEstimate} calories</p>
+              <motion.div
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="bg-gradient-to-br from-lavender via-peach to-mint rounded-2xl p-6 text-center shadow-card"
+              >
+                <motion.p
+                  animate={{ rotate: [0, -10, 10, -5, 5, 0] }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="text-4xl mb-3"
+                >
+                  🎉
+                </motion.p>
+                <p className="font-bold font-display text-xl text-foreground">Amazing job!</p>
+                <p className="text-sm text-muted-foreground mt-1">You burned ~{workout.calorieEstimate} calories</p>
+                <p className="text-xs text-muted-foreground mt-2 italic">"{getDailyQuote()}"</p>
               </motion.div>
             )}
 
-            <button
+            <motion.button
+              whileHover={{ scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
               onClick={handleReset}
-              className="w-full py-3 rounded-xl border-2 border-border font-semibold flex items-center justify-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+              className="w-full py-3.5 rounded-xl border-2 border-border bg-card font-semibold flex items-center justify-center gap-2 text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all shadow-sm"
             >
               <RotateCcw className="w-4 h-4" /> New Workout
-            </button>
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>
