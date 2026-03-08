@@ -1,5 +1,6 @@
 import { NavLink as RouterNavLink, useLocation } from "react-router-dom";
 import { Home, Dumbbell, BarChart3, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 
 const navItems = [
   { to: "/", label: "Home", icon: Home },
@@ -12,24 +13,34 @@ const BottomNav = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-card/80 backdrop-blur-lg border-t border-border z-50 safe-area-bottom">
-      <div className="flex justify-around items-center h-16 max-w-lg mx-auto">
-        {navItems.map((item) => {
-          const isActive = location.pathname === item.to;
-          return (
-            <RouterNavLink
-              key={item.to}
-              to={item.to}
-              className={`flex flex-col items-center gap-1 px-3 py-1 rounded-xl transition-colors ${
-                isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <item.icon className={`w-5 h-5 ${isActive ? "text-primary" : ""}`} />
-              <span className="text-[10px] font-semibold">{item.label}</span>
-              {isActive && <div className="w-1 h-1 rounded-full bg-primary" />}
-            </RouterNavLink>
-          );
-        })}
+    <nav className="fixed bottom-0 left-0 right-0 z-50">
+      <div className="max-w-lg mx-auto px-4 pb-1">
+        <div className="bg-card/80 backdrop-blur-xl border border-border/50 rounded-2xl shadow-elevated mx-2 mb-2">
+          <div className="flex justify-around items-center h-16">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.to;
+              return (
+                <RouterNavLink
+                  key={item.to}
+                  to={item.to}
+                  className="flex flex-col items-center gap-1 px-4 py-2 rounded-xl transition-all relative"
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="nav-indicator"
+                      className="absolute -top-1 w-8 h-1 rounded-full bg-gradient-to-r from-primary to-secondary"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                  <item.icon className={`w-5 h-5 transition-colors ${isActive ? "text-primary" : "text-muted-foreground"}`} />
+                  <span className={`text-[10px] font-semibold transition-colors ${isActive ? "text-primary" : "text-muted-foreground"}`}>
+                    {item.label}
+                  </span>
+                </RouterNavLink>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </nav>
   );

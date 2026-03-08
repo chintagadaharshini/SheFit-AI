@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,91 +6,96 @@
 
 @layer base {
   :root {
-    --background: 340 30% 98%;
-    --foreground: 340 25% 15%;
+    --background: 270 30% 97%;
+    --foreground: 270 40% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 340 25% 15%;
+    --card-foreground: 270 40% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 340 25% 15%;
+    --popover-foreground: 270 40% 12%;
 
-    --primary: 340 65% 65%;
+    --primary: 268 60% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 280 30% 92%;
-    --secondary-foreground: 280 30% 30%;
+    --secondary: 12 80% 65%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 340 20% 95%;
-    --muted-foreground: 340 10% 50%;
+    --muted: 270 15% 93%;
+    --muted-foreground: 270 10% 45%;
 
-    --accent: 170 40% 88%;
-    --accent-foreground: 170 40% 25%;
+    --accent: 268 40% 92%;
+    --accent-foreground: 268 50% 35%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 340 20% 90%;
-    --input: 340 20% 90%;
-    --ring: 340 65% 65%;
+    --border: 270 15% 90%;
+    --input: 270 15% 90%;
+    --ring: 268 60% 50%;
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
 
-    --sidebar-background: 340 25% 97%;
-    --sidebar-foreground: 340 15% 30%;
-    --sidebar-primary: 340 65% 65%;
+    --sidebar-background: 270 20% 96%;
+    --sidebar-foreground: 270 15% 30%;
+    --sidebar-primary: 268 60% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 340 30% 93%;
-    --sidebar-accent-foreground: 340 25% 20%;
-    --sidebar-border: 340 20% 90%;
-    --sidebar-ring: 340 65% 65%;
+    --sidebar-accent: 270 20% 93%;
+    --sidebar-accent-foreground: 270 20% 20%;
+    --sidebar-border: 270 15% 90%;
+    --sidebar-ring: 268 60% 50%;
 
     /* Custom tokens */
     --warm: 25 80% 92%;
     --warm-foreground: 25 60% 35%;
-    --mint: 160 40% 90%;
-    --mint-foreground: 160 40% 25%;
-    --lavender: 260 40% 92%;
-    --lavender-foreground: 260 30% 30%;
-    --peach: 15 70% 92%;
-    --peach-foreground: 15 50% 30%;
-    --gradient-hero: linear-gradient(135deg, hsl(340 65% 65%), hsl(280 50% 70%), hsl(200 50% 70%));
-    --gradient-card: linear-gradient(135deg, hsl(340 30% 97%), hsl(280 20% 97%));
-    --shadow-soft: 0 4px 20px -4px hsl(340 30% 70% / 0.15);
-    --shadow-card: 0 2px 12px -2px hsl(340 30% 70% / 0.1);
+    --mint: 160 45% 88%;
+    --mint-foreground: 160 45% 22%;
+    --lavender: 268 45% 92%;
+    --lavender-foreground: 268 40% 30%;
+    --peach: 15 75% 90%;
+    --peach-foreground: 15 55% 28%;
+    --coral: 12 80% 65%;
+    --coral-foreground: 0 0% 100%;
 
-    --font-display: 'Quicksand', sans-serif;
-    --font-body: 'Nunito', sans-serif;
+    --gradient-hero: linear-gradient(135deg, hsl(268 60% 50%), hsl(12 80% 65%));
+    --gradient-bg: linear-gradient(160deg, hsl(270 30% 97%), hsl(15 60% 96%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(270 20% 99%));
+    --shadow-soft: 0 8px 32px -8px hsl(268 40% 40% / 0.15);
+    --shadow-card: 0 2px 16px -4px hsl(268 30% 50% / 0.08);
+    --shadow-elevated: 0 16px 48px -12px hsl(268 40% 40% / 0.2);
+
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
   }
 
   .dark {
-    --background: 340 15% 8%;
-    --foreground: 340 10% 90%;
-    --card: 340 15% 12%;
-    --card-foreground: 340 10% 90%;
-    --popover: 340 15% 12%;
-    --popover-foreground: 340 10% 90%;
-    --primary: 340 65% 65%;
+    --background: 270 20% 6%;
+    --foreground: 270 10% 92%;
+    --card: 270 18% 10%;
+    --card-foreground: 270 10% 92%;
+    --popover: 270 18% 10%;
+    --popover-foreground: 270 10% 92%;
+    --primary: 268 60% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 280 20% 20%;
-    --secondary-foreground: 280 20% 85%;
-    --muted: 340 10% 18%;
-    --muted-foreground: 340 10% 60%;
-    --accent: 170 30% 20%;
-    --accent-foreground: 170 30% 85%;
+    --secondary: 12 70% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 270 12% 16%;
+    --muted-foreground: 270 10% 60%;
+    --accent: 268 30% 18%;
+    --accent-foreground: 268 30% 85%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 340 10% 20%;
-    --input: 340 10% 20%;
-    --ring: 340 65% 65%;
-    --sidebar-background: 340 15% 10%;
-    --sidebar-foreground: 340 10% 85%;
-    --sidebar-primary: 340 65% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 270 12% 18%;
+    --input: 270 12% 18%;
+    --ring: 268 60% 60%;
+    --sidebar-background: 270 18% 8%;
+    --sidebar-foreground: 270 10% 85%;
+    --sidebar-primary: 268 60% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 340 15% 15%;
-    --sidebar-accent-foreground: 340 10% 85%;
-    --sidebar-border: 340 10% 18%;
-    --sidebar-ring: 340 65% 65%;
+    --sidebar-accent: 270 15% 14%;
+    --sidebar-accent-foreground: 270 10% 85%;
+    --sidebar-border: 270 12% 16%;
+    --sidebar-ring: 268 60% 60%;
   }
 }
 
@@ -101,6 +106,8 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
+    background: var(--gradient-bg);
+    min-height: 100vh;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
@@ -125,5 +132,8 @@
   }
   .shadow-card {
     box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
   }
 }
