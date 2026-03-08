@@ -22,9 +22,9 @@ const allQuotes = [
 ];
 
 const tips = [
-  { icon: Heart, title: "Stay Hydrated", text: "Drink at least 8 glasses of water daily for optimal performance.", color: "bg-peach" },
-  { icon: Sun, title: "Morning Routine", text: "Exercise in the morning to boost energy for the entire day.", color: "bg-warm" },
-  { icon: Star, title: "Rest Days Matter", text: "Your muscles grow during rest. Take 1-2 rest days per week.", color: "bg-lavender" },
+  { icon: Heart, title: "Stay Hydrated", text: "Drink at least 8 glasses of water daily for optimal performance.", gradient: "from-secondary to-secondary/70" },
+  { icon: Sun, title: "Morning Routine", text: "Exercise in the morning to boost energy for the entire day.", gradient: "from-primary to-primary/70" },
+  { icon: Star, title: "Rest Days Matter", text: "Your muscles grow during rest. Take 1-2 rest days per week.", gradient: "from-primary/80 to-secondary/80" },
 ];
 
 const container = {
@@ -47,18 +47,19 @@ const MotivationPage = () => {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
       <motion.div variants={item} className="flex items-center gap-3">
-        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-warm to-warm/70 flex items-center justify-center shadow-sm">
-          <Sparkles className="w-5 h-5 text-warm-foreground" />
+        <div className="w-11 h-11 rounded-2xl gradient-hero flex items-center justify-center shadow-soft">
+          <Sparkles className="w-5 h-5 text-primary-foreground" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold font-display">Motivation</h1>
+          <h1 className="text-2xl font-extrabold font-display">Motivation</h1>
           <p className="text-sm text-muted-foreground">Stay inspired, stay consistent</p>
         </div>
       </motion.div>
 
       {/* Daily Quote Card */}
-      <motion.div variants={item} className="gradient-hero rounded-3xl p-8 text-primary-foreground text-center shadow-soft relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none rounded-3xl" />
+      <motion.div variants={item} className="gradient-hero rounded-3xl p-8 text-primary-foreground text-center shadow-elevated relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-primary-foreground/5 rounded-full -translate-y-12 translate-x-12" />
+        <div className="absolute bottom-0 left-0 w-24 h-24 bg-primary-foreground/5 rounded-full translate-y-8 -translate-x-8" />
         <div className="relative z-10">
           <Sparkles className="w-8 h-8 mx-auto mb-4 opacity-80" />
           <motion.p
@@ -66,7 +67,7 @@ const MotivationPage = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="text-xl font-bold font-display italic mb-6"
+            className="text-xl font-extrabold font-display italic mb-6"
           >
             "{currentQuote}"
           </motion.p>
@@ -74,7 +75,7 @@ const MotivationPage = () => {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={shuffleQuote}
-            className="inline-flex items-center gap-2 bg-card/20 backdrop-blur-sm px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-card/30 transition-colors"
+            className="inline-flex items-center gap-2 bg-primary-foreground/15 backdrop-blur-sm px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-primary-foreground/25 transition-colors"
           >
             <RefreshCw className="w-4 h-4" /> New Quote
           </motion.button>
@@ -83,18 +84,18 @@ const MotivationPage = () => {
 
       {/* Wellness Tips */}
       <motion.div variants={item} className="space-y-3">
-        <h2 className="text-lg font-bold font-display">Wellness Tips</h2>
+        <h2 className="text-lg font-extrabold font-display">Wellness Tips</h2>
         {tips.map((tip) => (
           <motion.div
             key={tip.title}
-            whileHover={{ scale: 1.01 }}
-            className="flex items-start gap-4 bg-card rounded-2xl p-4 border border-border/50 shadow-card"
+            whileHover={{ scale: 1.01, x: 4 }}
+            className="flex items-start gap-4 bg-card rounded-2xl p-4 border border-border/50 shadow-card hover:shadow-soft transition-all"
           >
-            <div className={`w-10 h-10 rounded-xl ${tip.color} flex items-center justify-center flex-shrink-0`}>
-              <tip.icon className="w-5 h-5 text-primary" />
+            <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${tip.gradient} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+              <tip.icon className="w-5 h-5 text-primary-foreground" />
             </div>
             <div>
-              <p className="font-semibold text-sm">{tip.title}</p>
+              <p className="font-bold text-sm">{tip.title}</p>
               <p className="text-sm text-muted-foreground">{tip.text}</p>
             </div>
           </motion.div>

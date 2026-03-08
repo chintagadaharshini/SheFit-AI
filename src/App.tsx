@@ -18,14 +18,24 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <div className="min-h-screen bg-background pb-20">
-          <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-lg border-b border-border">
-            <div className="max-w-lg mx-auto px-4 h-14 flex items-center">
-              <span className="text-lg font-bold font-display text-primary">SheFit</span>
-              <span className="text-lg font-bold font-display ml-1">AI</span>
+        <div className="min-h-screen pb-20">
+          <header className="sticky top-0 z-40 bg-card/70 backdrop-blur-xl border-b border-border/50">
+            <div className="max-w-lg mx-auto px-5 h-16 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-xl gradient-hero flex items-center justify-center shadow-soft">
+                  <span className="text-sm font-bold text-primary-foreground">S</span>
+                </div>
+                <div>
+                  <span className="text-lg font-extrabold font-display text-primary">SheFit</span>
+                  <span className="text-lg font-extrabold font-display text-secondary ml-0.5">AI</span>
+                </div>
+              </div>
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm">
+                <span className="text-xs font-bold text-primary-foreground">👤</span>
+              </div>
             </div>
           </header>
-          <main className="max-w-lg mx-auto px-4 py-6">
+          <main className="max-w-lg mx-auto px-5 py-6">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/workout" element={<WorkoutPage />} />
