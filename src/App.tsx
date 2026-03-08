@@ -55,9 +55,9 @@ const App = () => (
               path="/*"
               element={
                 <RequireProfile>
-                  <div className="min-h-screen pb-20">
+                  <div className="min-h-screen pb-20 md:pb-6">
                     <header className="sticky top-0 z-40 bg-card/70 backdrop-blur-xl border-b border-border/50">
-                      <div className="max-w-lg mx-auto px-5 h-16 flex items-center justify-between">
+                      <div className="max-w-3xl lg:max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-xl gradient-hero flex items-center justify-center shadow-soft">
                             <span className="text-sm font-bold text-primary-foreground">S</span>
@@ -67,7 +67,23 @@ const App = () => (
                             <span className="text-lg font-extrabold font-display text-secondary ml-0.5">AI</span>
                           </div>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-3">
+                          <nav className="hidden md:flex items-center gap-1">
+                            {[
+                              { to: "/", label: "Home" },
+                              { to: "/workout", label: "Workout" },
+                              { to: "/progress", label: "Progress" },
+                              { to: "/motivation", label: "Motivate" },
+                            ].map((item) => (
+                              <Link
+                                key={item.to}
+                                to={item.to}
+                                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all"
+                              >
+                                {item.label}
+                              </Link>
+                            ))}
+                          </nav>
                           <ThemeToggle />
                           <Link to="/profile" className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-sm hover:scale-105 active:scale-95 transition-transform">
                             <span className="text-xs font-bold text-primary-foreground">👤</span>
@@ -75,7 +91,7 @@ const App = () => (
                         </div>
                       </div>
                     </header>
-                  <main className="max-w-lg mx-auto px-5 py-6">
+                  <main className="max-w-3xl lg:max-w-5xl mx-auto px-5 py-6">
                     <Routes>
                       <Route path="/" element={<HomePage />} />
                       <Route path="/workout" element={<WorkoutPage />} />

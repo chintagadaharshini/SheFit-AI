@@ -101,6 +101,7 @@ const MotivationPage = () => {
             </div>
           </motion.div>
         ))}
+        </div>
       </motion.div>
     </motion.div>
   );

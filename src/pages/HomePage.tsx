@@ -321,6 +321,7 @@ const HomePage = () => {
             </Link>
           </motion.div>
         ))}
+        </div>
       </motion.div>
     </motion.div>
   );
