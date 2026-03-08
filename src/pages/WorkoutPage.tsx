@@ -108,6 +108,9 @@ const WorkoutPage = () => {
     setCoachMessage("");
     setCompleted(false);
     setCompletedCount(0);
+    setStreakMilestone(null);
+    setCurrentStreak(0);
+    setLongestStreak(0);
     setCheckedExercises(new Set());
   };
 
