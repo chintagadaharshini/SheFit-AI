@@ -49,6 +49,10 @@ const WorkoutPage = () => {
   const [coachMessage, setCoachMessage] = useState("");
   const [completed, setCompleted] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
+  const [streakMilestone, setStreakMilestone] = useState<number | null>(null);
+  const [currentStreak, setCurrentStreak] = useState(0);
+  const [longestStreak, setLongestStreak] = useState(0);
+  const [nextMilestone, setNextMilestone] = useState(3);
   const [checkedExercises, setCheckedExercises] = useState<Set<number>>(new Set());
 
   useEffect(() => {
