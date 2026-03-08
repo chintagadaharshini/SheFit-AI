@@ -66,6 +66,7 @@ const WorkoutPage = () => {
       setMood("normal");
       setTime(10);
       setWorkout(plan);
+      setWeeklyPlan(generateWeeklyPlan("stay-fit", "normal", 10));
       setCoachMessage(generateCoachMessage("stay-fit", "normal", 10));
       setStep(4);
     }
