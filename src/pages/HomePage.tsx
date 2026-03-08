@@ -62,8 +62,8 @@ const HomePage = () => {
 
   const stats = [
     { label: "Workouts", value: progress.workoutsCompleted, icon: Trophy, gradient: "from-primary to-primary/70" },
-    { label: "Streak", value: `${progress.currentStreak}d`, icon: Flame, gradient: "from-secondary to-secondary/70" },
-    { label: "Calories", value: progress.totalCalories, icon: Zap, gradient: "from-primary/80 to-secondary/80" },
+    { label: "Streak", value: `${progress.currentStreak}🔥`, icon: Flame, gradient: "from-secondary to-secondary/70" },
+    { label: "Best Streak", value: `${progress.longestStreak}d`, icon: Star, gradient: "from-primary/80 to-secondary/80" },
   ];
 
   const quickLinks = [
