@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight, TrendingUp, Zap, Clock, Play, Target, Quote } from "lucide-react";
-import { getDailyQuote, getProgress } from "@/lib/workout-engine";
+import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight, TrendingUp, Zap, Clock, Play, Target, Quote, Brain, ChevronRight } from "lucide-react";
+import { getDailyQuote, getProgress, generateWorkout, generateCoachMessage, type Goal, type Mood } from "@/lib/workout-engine";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
 
 const container = {
@@ -29,6 +29,29 @@ const HomePage = () => {
   const quote = getDailyQuote();
   const progress = getProgress();
   const [bannerIndex, setBannerIndex] = useState(0);
+
+  // Daily AI recommendation — deterministic per day
+  const dailyRecommendation = (() => {
+    const dayOfYear = Math.floor(
+      (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
+    );
+    const goals: Goal[] = ["stay-fit", "lose-weight", "build-strength", "improve-flexibility"];
+    const moods: Mood[] = ["energetic", "normal", "normal", "energetic"];
+    const durations = [15, 20, 15, 20];
+    const idx = dayOfYear % goals.length;
+    const goal = goals[idx];
+    const mood = moods[idx];
+    const time = durations[idx];
+    const plan = generateWorkout(goal, mood, time);
+    const coachMsg = generateCoachMessage(goal, mood, time);
+    const goalLabels: Record<Goal, string> = {
+      "stay-fit": "Full Body Balance",
+      "lose-weight": "Fat Burn Blast",
+      "build-strength": "Strength Builder",
+      "improve-flexibility": "Flex & Flow",
+    };
+    return { plan, coachMsg, title: goalLabels[goal], time, goal };
+  })();
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -100,6 +123,75 @@ const HomePage = () => {
             <p className="text-[11px] text-muted-foreground mt-0.5 font-medium">{stat.label}</p>
           </motion.div>
         ))}
+      </motion.div>
+
+      {/* Today's AI Workout Recommendation */}
+      <motion.div variants={item}>
+        <div className="bg-card rounded-2xl border border-primary/20 shadow-soft overflow-hidden">
+          <div className="bg-gradient-to-r from-primary/10 to-secondary/10 px-5 py-3 flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg gradient-hero flex items-center justify-center shadow-sm">
+              <Brain className="w-4 h-4 text-primary-foreground" />
+            </div>
+            <div>
+              <p className="text-[10px] font-extrabold text-primary uppercase tracking-widest">AI Recommendation</p>
+              <p className="font-bold font-display text-sm">Today's Workout: {dailyRecommendation.title}</p>
+            </div>
+          </div>
+          <div className="p-5 space-y-4">
+            {/* Exercise preview */}
+            <div className="flex flex-wrap gap-2">
+              {dailyRecommendation.plan.exercises.slice(0, 5).map((ex, i) => (
+                <div key={i} className="flex items-center gap-1.5 bg-muted/50 rounded-xl px-3 py-1.5">
+                  <span className="text-sm">{ex.icon}</span>
+                  <span className="text-xs font-medium text-foreground">{ex.name}</span>
+                </div>
+              ))}
+              {dailyRecommendation.plan.exercises.length > 5 && (
+                <div className="flex items-center gap-1 bg-muted/50 rounded-xl px-3 py-1.5">
+                  <span className="text-xs font-medium text-muted-foreground">+{dailyRecommendation.plan.exercises.length - 5} more</span>
+                </div>
+              )}
+            </div>
+
+            {/* Coach message */}
+            <div className="flex gap-3 bg-primary/5 rounded-xl p-3.5">
+              <Sparkles className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                <span className="font-bold text-foreground">SheFit Coach:</span> {dailyRecommendation.coachMsg}
+              </p>
+            </div>
+
+            {/* Stats + CTA */}
+            <div className="flex items-center justify-between">
+              <div className="flex gap-4">
+                <div className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-muted-foreground" />
+                  <span className="text-xs font-semibold">{dailyRecommendation.time} min</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Flame className="w-3.5 h-3.5 text-secondary" />
+                  <span className="text-xs font-semibold">~{dailyRecommendation.plan.calorieEstimate} cal</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Dumbbell className="w-3.5 h-3.5 text-primary" />
+                  <span className="text-xs font-semibold">{dailyRecommendation.plan.exercises.length} exercises</span>
+                </div>
+              </div>
+            </div>
+
+            <Link to={`/workout?emergency=${dailyRecommendation.time}`}>
+              <motion.button
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full gradient-hero text-primary-foreground font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-soft text-sm"
+              >
+                <Play className="w-4 h-4" />
+                Start Today's Workout
+                <ChevronRight className="w-4 h-4" />
+              </motion.button>
+            </Link>
+          </div>
+        </div>
       </motion.div>
 
       {/* Quick 10-Min Emergency Workout */}
