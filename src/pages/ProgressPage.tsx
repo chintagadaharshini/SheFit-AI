@@ -35,7 +35,7 @@ const ProgressPage = () => {
       </motion.div>
 
       {/* Stat Cards */}
-      <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <motion.div variants={item} className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {statCards.map((stat) => (
           <motion.div
             key={stat.label}
