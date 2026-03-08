@@ -75,6 +75,7 @@ const WorkoutPage = () => {
     if (!goal || !mood || !time) return;
     const plan = generateWorkout(goal, mood, time);
     setWorkout(plan);
+    setWeeklyPlan(generateWeeklyPlan(goal, mood, time));
     setCoachMessage(generateCoachMessage(goal, mood, time));
     setStep(4);
   };
