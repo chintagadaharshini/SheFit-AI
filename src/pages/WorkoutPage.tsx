@@ -48,6 +48,7 @@ const WorkoutPage = () => {
   const [time, setTime] = useState<number | null>(null);
   const [age, setAge] = useState(profile ? String(profile.age) : "");
   const [workout, setWorkout] = useState<WorkoutPlan | null>(null);
+  const [weeklyPlan, setWeeklyPlan] = useState<WeeklyPlan | null>(null);
   const [coachMessage, setCoachMessage] = useState("");
   const [completed, setCompleted] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
