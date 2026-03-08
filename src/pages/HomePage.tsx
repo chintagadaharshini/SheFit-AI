@@ -76,7 +76,7 @@ const HomePage = () => {
   ];
 
   return (
-    <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
+    <motion.div variants={container} initial="hidden" animate="show" className="space-y-6 max-w-4xl mx-auto">
       {/* Hero Section */}
       <motion.div variants={item} className="relative overflow-hidden rounded-3xl shadow-elevated">
         <div className="gradient-hero p-8 md:p-10">
