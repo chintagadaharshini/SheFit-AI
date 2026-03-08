@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles, Star, Award } from "lucide-react";
+import { Dumbbell, Clock, Target, Smile, Zap, Battery, Brain, Play, CheckCircle2, RotateCcw, Sparkles, Star, Award, Droplets } from "lucide-react";
 import { generateWorkout, completeWorkout, getDailyQuote, generateCoachMessage, type Goal, type Mood, type WorkoutPlan } from "@/lib/workout-engine";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "sonner";
@@ -501,6 +501,38 @@ const WorkoutPage = () => {
                   ))}
                 </motion.div>
                 <p className="text-xs text-muted-foreground mt-3 italic">"{getDailyQuote()}"</p>
+
+                {/* Hydration Reminder */}
+                <motion.div
+                  initial={{ y: 20, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 1.2, type: "spring", stiffness: 200, damping: 20 }}
+                  className="mt-5 bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30 rounded-2xl p-4 border border-blue-200/50 dark:border-blue-800/30 text-left"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <Droplets className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-1">Hydration Reminder 💧</p>
+                      <p className="text-sm text-foreground font-semibold">
+                        Drink at least{" "}
+                        <span className="text-blue-600 dark:text-blue-400 font-extrabold">
+                          {Math.round((workout.totalTime * (workout.intensity === "High Intensity" ? 15 : workout.intensity === "Moderate" ? 12 : 8)) / 100) * 100 || 200} ml
+                        </span>{" "}
+                        of water
+                      </p>
+                      <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                        <span className="font-bold text-foreground">SheFit Coach:</span>{" "}
+                        {workout.intensity === "High Intensity"
+                          ? "Great sweat session! Your body lost fluids fast — rehydrate well to recover stronger and keep your energy up. 💪"
+                          : workout.intensity === "Moderate"
+                          ? "Nice work! Staying hydrated helps your muscles recover and keeps your skin glowing. Sip steadily over the next hour. ✨"
+                          : "Even gentle movement needs hydration! Water helps flush toxins and keeps you feeling refreshed. 🌿"}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
               </motion.div>
             )}
 
