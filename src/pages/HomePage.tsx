@@ -129,15 +129,39 @@ const HomePage = () => {
         </Link>
       </motion.div>
 
-      {/* Daily Quote */}
-      <motion.div variants={item} className="bg-card rounded-2xl p-5 shadow-card border border-border/50">
-        <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-accent flex items-center justify-center flex-shrink-0">
-            <Sparkles className="w-4.5 h-4.5 text-primary" />
+      {/* Motivational Banner */}
+      <motion.div variants={item} className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 border border-primary/15 shadow-card p-5">
+        <div className="absolute -top-3 -left-3 w-16 h-16 bg-primary/5 rounded-full" />
+        <div className="absolute -bottom-2 -right-2 w-12 h-12 bg-secondary/5 rounded-full" />
+        <div className="relative z-10 flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center flex-shrink-0 shadow-sm">
+            <Quote className="w-4 h-4 text-primary-foreground" />
           </div>
-          <div>
-            <p className="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Daily Motivation</p>
-            <p className="text-muted-foreground font-medium italic text-sm leading-relaxed">"{quote}"</p>
+          <div className="flex-1 min-w-0">
+            <p className="text-[10px] font-extrabold text-primary uppercase tracking-widest mb-1.5">Stay Motivated</p>
+            <div className="h-10 relative overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={bannerIndex}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.4, ease: "easeInOut" }}
+                  className="text-sm font-semibold text-foreground italic leading-relaxed absolute inset-0"
+                >
+                  "{bannerQuotes[bannerIndex]}"
+                </motion.p>
+              </AnimatePresence>
+            </div>
+            <div className="flex gap-1 mt-2">
+              {bannerQuotes.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setBannerIndex(i)}
+                  className={`w-1.5 h-1.5 rounded-full transition-all ${i === bannerIndex ? "bg-primary w-4" : "bg-muted-foreground/30"}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </motion.div>
