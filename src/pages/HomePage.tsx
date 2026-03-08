@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight } from "lucide-react";
+import { Dumbbell, BarChart3, Sparkles, Heart, Trophy, Flame, ArrowRight, TrendingUp } from "lucide-react";
 import { getDailyQuote, getProgress } from "@/lib/workout-engine";
+import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts";
 
 const container = {
   hidden: {},
@@ -53,20 +54,6 @@ const HomePage = () => {
         </div>
       </motion.div>
 
-      {/* Stats */}
-      <motion.div variants={item} className="grid grid-cols-3 gap-3">
-        {stats.map((stat, i) => (
-          <motion.div
-            key={stat.label}
-            whileHover={{ scale: 1.03 }}
-            className={`${stat.color} rounded-2xl p-4 text-center shadow-card border border-border/20`}
-          >
-            <stat.icon className="w-5 h-5 mx-auto mb-2 opacity-60" />
-            <p className="text-2xl font-bold font-display">{stat.value}</p>
-            <p className="text-[11px] opacity-60 mt-0.5 font-medium">{stat.label}</p>
-          </motion.div>
-        ))}
-      </motion.div>
 
       {/* Daily Quote */}
       <motion.div variants={item} className="bg-warm/60 rounded-2xl p-5 shadow-card border border-warm/30">
@@ -77,6 +64,54 @@ const HomePage = () => {
           <div>
             <p className="text-[10px] font-bold text-warm-foreground uppercase tracking-widest mb-1">Daily Motivation</p>
             <p className="text-warm-foreground font-medium italic text-sm">"{quote}"</p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* My Progress Section */}
+      <motion.div variants={item} className="space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold font-display">My Progress</h2>
+          <Link to="/progress" className="text-xs font-semibold text-primary flex items-center gap-1">
+            View all <ArrowRight className="w-3 h-3" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-3 gap-3">
+          {stats.map((stat) => (
+            <motion.div
+              key={stat.label}
+              whileHover={{ scale: 1.03 }}
+              className={`${stat.color} rounded-2xl p-4 text-center shadow-card border border-border/20`}
+            >
+              <stat.icon className="w-5 h-5 mx-auto mb-2 opacity-60" />
+              <p className="text-2xl font-bold font-display">{stat.value}</p>
+              <p className="text-[11px] opacity-60 mt-0.5 font-medium">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="bg-card rounded-2xl p-5 border border-border shadow-card">
+          <div className="flex items-center gap-2 mb-4">
+            <TrendingUp className="w-5 h-5 text-primary" />
+            <h3 className="font-bold font-display text-sm">Weekly Activity</h3>
+          </div>
+          <div className="h-36">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={progress.weeklyData}>
+                <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fontSize: 11 }} />
+                <YAxis hide />
+                <Tooltip
+                  contentStyle={{
+                    borderRadius: "12px",
+                    border: "none",
+                    boxShadow: "0 4px 20px rgba(0,0,0,0.1)",
+                    fontSize: "12px",
+                  }}
+                />
+                <Bar dataKey="calories" fill="hsl(340, 65%, 65%)" radius={[6, 6, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </motion.div>
