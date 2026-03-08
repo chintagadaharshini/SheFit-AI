@@ -42,6 +42,7 @@ const WorkoutPage = () => {
   const [time, setTime] = useState<number | null>(null);
   const [age, setAge] = useState("");
   const [workout, setWorkout] = useState<WorkoutPlan | null>(null);
+  const [coachMessage, setCoachMessage] = useState("");
   const [completed, setCompleted] = useState(false);
   const [completedCount, setCompletedCount] = useState(0);
 
@@ -49,6 +50,7 @@ const WorkoutPage = () => {
     if (!goal || !mood || !time) return;
     const plan = generateWorkout(goal, mood, time);
     setWorkout(plan);
+    setCoachMessage(generateCoachMessage(goal, mood, time));
     setStep(4);
   };
 
