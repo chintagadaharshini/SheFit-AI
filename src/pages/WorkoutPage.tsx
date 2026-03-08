@@ -101,11 +101,11 @@ const WorkoutPage = () => {
   };
 
   const handleReset = () => {
-    setStep(0);
-    setGoal(null);
+    setStep(profile ? 1 : 0);
+    setGoal(profile?.goal || null);
     setMood(null);
     setTime(null);
-    setAge("");
+    setAge(profile ? String(profile.age) : "");
     setWorkout(null);
     setCoachMessage("");
     setCompleted(false);
