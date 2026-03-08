@@ -22,10 +22,19 @@ const allQuotes = [
 ];
 
 const tips = [
-  { icon: Heart, title: "Stay Hydrated", text: "Drink at least 8 glasses of water daily for optimal performance." },
-  { icon: Sun, title: "Morning Routine", text: "Exercise in the morning to boost energy for the entire day." },
-  { icon: Star, title: "Rest Days Matter", text: "Your muscles grow during rest. Take 1-2 rest days per week." },
+  { icon: Heart, title: "Stay Hydrated", text: "Drink at least 8 glasses of water daily for optimal performance.", color: "bg-peach" },
+  { icon: Sun, title: "Morning Routine", text: "Exercise in the morning to boost energy for the entire day.", color: "bg-warm" },
+  { icon: Star, title: "Rest Days Matter", text: "Your muscles grow during rest. Take 1-2 rest days per week.", color: "bg-lavender" },
 ];
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+};
+const item = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 25 } },
+};
 
 const MotivationPage = () => {
   const [currentQuote, setCurrentQuote] = useState(getDailyQuote());
@@ -36,52 +45,52 @@ const MotivationPage = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-warm flex items-center justify-center">
+    <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
+      <motion.div variants={item} className="flex items-center gap-3">
+        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-warm to-warm/70 flex items-center justify-center shadow-sm">
           <Sparkles className="w-5 h-5 text-warm-foreground" />
         </div>
         <div>
           <h1 className="text-2xl font-bold font-display">Motivation</h1>
           <p className="text-sm text-muted-foreground">Stay inspired, stay consistent</p>
         </div>
-      </div>
+      </motion.div>
 
       {/* Daily Quote Card */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="gradient-hero rounded-2xl p-8 text-primary-foreground text-center"
-      >
-        <Sparkles className="w-8 h-8 mx-auto mb-4 opacity-80" />
-        <motion.p
-          key={currentQuote}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-xl font-bold font-display italic mb-6"
-        >
-          "{currentQuote}"
-        </motion.p>
-        <button
-          onClick={shuffleQuote}
-          className="inline-flex items-center gap-2 bg-card/20 backdrop-blur-sm px-4 py-2 rounded-xl text-sm font-medium hover:bg-card/30 transition-colors"
-        >
-          <RefreshCw className="w-4 h-4" /> New Quote
-        </button>
+      <motion.div variants={item} className="gradient-hero rounded-3xl p-8 text-primary-foreground text-center shadow-soft relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none rounded-3xl" />
+        <div className="relative z-10">
+          <Sparkles className="w-8 h-8 mx-auto mb-4 opacity-80" />
+          <motion.p
+            key={currentQuote}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            className="text-xl font-bold font-display italic mb-6"
+          >
+            "{currentQuote}"
+          </motion.p>
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={shuffleQuote}
+            className="inline-flex items-center gap-2 bg-card/20 backdrop-blur-sm px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-card/30 transition-colors"
+          >
+            <RefreshCw className="w-4 h-4" /> New Quote
+          </motion.button>
+        </div>
       </motion.div>
 
       {/* Wellness Tips */}
-      <div className="space-y-3">
+      <motion.div variants={item} className="space-y-3">
         <h2 className="text-lg font-bold font-display">Wellness Tips</h2>
-        {tips.map((tip, i) => (
+        {tips.map((tip) => (
           <motion.div
             key={tip.title}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.1 + 0.2 }}
-            className="flex items-start gap-4 bg-card rounded-xl p-4 border border-border shadow-card"
+            whileHover={{ scale: 1.01 }}
+            className="flex items-start gap-4 bg-card rounded-2xl p-4 border border-border/50 shadow-card"
           >
-            <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+            <div className={`w-10 h-10 rounded-xl ${tip.color} flex items-center justify-center flex-shrink-0`}>
               <tip.icon className="w-5 h-5 text-primary" />
             </div>
             <div>
@@ -90,8 +99,8 @@ const MotivationPage = () => {
             </div>
           </motion.div>
         ))}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 
